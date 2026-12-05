@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+
+  <!-- PWA & iOS Safari Fullscreen Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Бирлик Alias" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#F5F1E6" />
+  <meta name="description" content="Минималистичная исламская командная игра в слова «Бирлик Alias» для молодёжи Крыма." />
+
+  <title>БИРЛИК ALIAS</title>
+
+  <!-- Inline SVG App Icon for iOS Home Screen & Favicon (Official Traced Calligraphy 'ب ر ل ك') -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%23465236'/%3E%3Cg transform='translate(86,98) scale(0.305)' fill='%23F5F1E6'%3E%3Cpath d='M962,630 L925,674 L966,709 L1004,665 L964,630 Z'/%3E%3Cpath d='M1111,449 L1107,463 L1099,479 L1092,489 L1077,504 L1061,515 L1042,524 L1014,532 L981,536 L943,537 L905,535 L884,532 L865,526 L854,519 L844,507 L838,494 L834,473 L834,450 L823,482 L818,507 L817,523 L821,548 L828,562 L842,576 L857,584 L887,592 L934,596 L968,595 L1006,591 L1033,584 L1049,577 L1070,563 L1083,550 L1094,534 L1102,517 L1108,496 L1111,476 Z'/%3E%3Cpath d='M776,394 L770,443 L764,474 L755,505 L743,533 L727,559 L714,575 L687,601 L655,624 L689,624 L704,621 L724,614 L738,607 L752,597 L763,586 L769,577 L775,564 L781,544 L787,504 L787,455 L783,424 Z'/%3E%3Cpath d='M303,251 L272,278 L255,298 L249,310 L248,322 L250,327 L257,333 L280,340 L284,345 L284,350 L282,354 L270,365 L237,379 L228,385 L224,390 L251,383 L281,372 L300,361 L313,346 L316,338 L316,331 L313,324 L306,317 L289,309 L282,303 L279,298 L279,289 L282,283 L300,261 Z'/%3E%3Cpath d='M718,88 L708,103 L694,130 L685,155 L681,174 L680,218 L682,337 L680,393 L676,429 L671,448 L659,474 L638,504 L622,521 L604,536 L584,548 L566,555 L540,559 L526,558 L498,550 L480,539 L465,523 L455,504 L449,481 L448,451 L452,422 L459,396 L473,365 L457,384 L440,413 L429,441 L421,477 L420,519 L422,533 L429,558 L441,581 L457,599 L478,613 L506,622 L533,623 L559,617 L580,607 L606,588 L634,558 L655,527 L671,496 L682,469 L691,441 L700,401 L706,360 L711,277 L712,150 L715,107 Z'/%3E%3Cpath d='M641,20 L621,37 L583,60 L500,98 L452,124 L429,141 L412,158 L401,173 L392,190 L387,204 L382,223 L376,259 L372,311 L372,423 L369,452 L363,473 L357,485 L351,494 L337,508 L323,517 L309,523 L294,527 L254,533 L181,538 L144,537 L120,534 L110,531 L98,524 L88,514 L81,501 L77,484 L77,457 L79,447 L74,454 L64,475 L58,497 L56,516 L59,543 L62,552 L72,569 L86,581 L96,586 L114,591 L146,595 L203,595 L240,591 L281,582 L309,570 L332,554 L352,534 L370,509 L384,481 L395,447 L398,430 L400,398 L401,253 L404,218 L406,208 L411,196 L422,184 L441,171 L467,159 L545,130 L567,119 L589,105 L611,85 L625,66 L635,45 Z'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%23465236'/%3E%3Cg transform='translate(86,98) scale(0.305)' fill='%23F5F1E6'%3E%3Cpath d='M962,630 L925,674 L966,709 L1004,665 L964,630 Z'/%3E%3Cpath d='M1111,449 L1107,463 L1099,479 L1092,489 L1077,504 L1061,515 L1042,524 L1014,532 L981,536 L943,537 L905,535 L884,532 L865,526 L854,519 L844,507 L838,494 L834,473 L834,450 L823,482 L818,507 L817,523 L821,548 L828,562 L842,576 L857,584 L887,592 L934,596 L968,595 L1006,591 L1033,584 L1049,577 L1070,563 L1083,550 L1094,534 L1102,517 L1108,496 L1111,476 Z'/%3E%3Cpath d='M776,394 L770,443 L764,474 L755,505 L743,533 L727,559 L714,575 L687,601 L655,624 L689,624 L704,621 L724,614 L738,607 L752,597 L763,586 L769,577 L775,564 L781,544 L787,504 L787,455 L783,424 Z'/%3E%3Cpath d='M303,251 L272,278 L255,298 L249,310 L248,322 L250,327 L257,333 L280,340 L284,345 L284,350 L282,354 L270,365 L237,379 L228,385 L224,390 L251,383 L281,372 L300,361 L313,346 L316,338 L316,331 L313,324 L306,317 L289,309 L282,303 L279,298 L279,289 L282,283 L300,261 Z'/%3E%3Cpath d='M718,88 L708,103 L694,130 L685,155 L681,174 L680,218 L682,337 L680,393 L676,429 L671,448 L659,474 L638,504 L622,521 L604,536 L584,548 L566,555 L540,559 L526,558 L498,550 L480,539 L465,523 L455,504 L449,481 L448,451 L452,422 L459,396 L473,365 L457,384 L440,413 L429,441 L421,477 L420,519 L422,533 L429,558 L441,581 L457,599 L478,613 L506,622 L533,623 L559,617 L580,607 L606,588 L634,558 L655,527 L671,496 L682,469 L691,441 L700,401 L706,360 L711,277 L712,150 L715,107 Z'/%3E%3Cpath d='M641,20 L621,37 L583,60 L500,98 L452,124 L429,141 L412,158 L401,173 L392,190 L387,204 L382,223 L376,259 L372,311 L372,423 L369,452 L363,473 L357,485 L351,494 L337,508 L323,517 L309,523 L294,527 L254,533 L181,538 L144,537 L120,534 L110,531 L98,524 L88,514 L81,501 L77,484 L77,457 L79,447 L74,454 L64,475 L58,497 L56,516 L59,543 L62,552 L72,569 L86,581 L96,586 L114,591 L146,595 L203,595 L240,591 L281,582 L309,570 L332,554 L352,534 L370,509 L384,481 L395,447 L398,430 L400,398 L401,253 L404,218 L406,208 L411,196 L422,184 L441,171 L467,159 L545,130 L567,119 L589,105 L611,85 L625,66 L635,45 Z'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- Telegram WebApp SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <!-- Google Fonts: Montserrat & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            creamBg: '#F5F1E6',
+            cardCream: '#FAF8F2',
+            waveBeige: '#EAE3D2',
+            olivePrimary: '#465236',
+            oliveDark: '#2A3220',
+            oliveMuted: '#6E7761',
+            sandAccent: '#DEC6A4',
+          },
+          fontFamily: {
+            display: ['Montserrat', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            sans: ['Inter', 'Montserrat', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-cream: #F5F1E6;
+      --card-cream: #FAF8F2;
+      --wave-beige: #EAE3D2;
+      --olive-primary: #465236;
+      --olive-dark: #2A3220;
+      --olive-muted: #6E7761;
+      --sand-accent: #DEC6A4;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-cream);
+      color: var(--olive-dark);
+      font-family: 'Inter', 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    /* Safe Area Support for iPhone / Telegram Mini App */
+    .safe-top {
+      padding-top: max(env(safe-area-inset-top, 12px), 12px);
+    }
+    .safe-bottom {
+      padding-bottom: max(env(safe-area-inset-bottom, 16px), 16px);
+    }
+
+    /* Screen Transitions */
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-cream);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .screen.hidden-screen {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.985);
+      z-index: 0;
+    }
+    .screen.active-screen {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+      z-index: 10;
+    }
+
+    /* Decorative Side Waves */
+    .side-wave-left, .side-wave-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 72px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.9;
+    }
+    .side-wave-left { left: 0; }
+    .side-wave-right { right: 0; transform: scaleX(-1); }
+
+    /* Deck Cards */
+    .deck-card {
+      background-color: var(--card-cream);
+      border: 1.5px solid #E2DAC7;
+      border-radius: 26px;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 3px 10px rgba(42, 50, 32, 0.04);
+    }
+    .deck-card.selected {
+      border-color: var(--olive-primary);
+      border-width: 2px;
+      background-color: #FCFBF7;
+      box-shadow: 0 6px 18px rgba(70, 82, 54, 0.12);
+    }
+    .deck-card:active {
+      transform: scale(0.985);
+    }
+
+    /* Bottom Action Pills */
+    .pill-btn-outline {
+      background-color: var(--card-cream);
+      border: 1.5px solid #DCD3BE;
+      border-radius: 9999px;
+      color: var(--olive-dark);
+      box-shadow: 0 2px 8px rgba(42, 50, 32, 0.04);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .pill-btn-outline:active {
+      transform: scale(0.97);
+      background-color: #EFEAD9;
+    }
+
+    .play-btn-primary {
+      background-color: var(--olive-primary);
+      color: var(--bg-cream);
+      border-radius: 9999px;
+      box-shadow: 0 8px 22px rgba(70, 82, 54, 0.26);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+    }
+    .play-btn-primary:active {
+      transform: scale(0.97);
+      box-shadow: 0 4px 12px rgba(70, 82, 54, 0.2);
+    }
+
+    /* Gameplay Top & Bottom Arcs */
+    .game-top-arc {
+      background-color: var(--olive-primary);
+      color: var(--bg-cream);
+      border-bottom-left-radius: 50% 42px;
+      border-bottom-right-radius: 50% 42px;
+      box-shadow: 0 6px 20px rgba(70, 82, 54, 0.15);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .game-top-arc.pulse-hit {
+      transform: scale(1.02);
+      filter: brightness(1.08);
+    }
+
+    .game-bottom-arc {
+      background-color: var(--sand-accent);
+      color: var(--olive-dark);
+      border-top-left-radius: 50% 42px;
+      border-top-right-radius: 50% 42px;
+      box-shadow: 0 -6px 20px rgba(42, 50, 32, 0.07);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .game-bottom-arc.pulse-skip {
+      transform: scale(1.02);
+      filter: brightness(0.96);
+    }
+
+    /* Central Circular Word Card */
+    .word-circle-card {
+      width: min(74vw, 310px);
+      height: min(74vw, 310px);
+      border-radius: 9999px;
+      background-color: var(--card-cream);
+      border: 1.5px solid #E3DBC7;
+      box-shadow: 0 14px 36px rgba(42, 50, 32, 0.10), 0 2px 8px rgba(42, 50, 32, 0.04);
+      touch-action: none;
+      will-change: transform, opacity;
+      position: relative;
+      z-index: 20;
+    }
+
+    /* Custom Scrollbar for Modals & Lists */
+    .clean-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .clean-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .clean-scroll::-webkit-scrollbar-thumb {
+      background: rgba(110, 119, 97, 0.25);
+      border-radius: 9999px;
+    }
+
+    /* Confetti Animation */
+    @keyframes confettiFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      width: 9px;
+      height: 14px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 60;
+      animation: confettiFall linear forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       SCREEN 1: MAIN MENU (HOME) — EXACT LAYOUT FROM APPROVED SCREENSHOT
+  ====================================================================== -->
+  <section id="screen-home" class="screen active-screen justify-between overflow-hidden">
+    <!-- Decorative Side Ornaments -->
+    <svg class="side-wave-left" viewBox="0 0 80 800" preserveAspectRatio="none" fill="none">
+      <path d="M-10 0 C 48 130, 8 260, 42 400 C 74 530, 12 670, 46 800 L -10 800 Z" fill="#EAE3D2" opacity="0.55"/>
+      <path d="M-6 40 C 34 170, 2 300, 30 430 C 56 555, 6 685, 32 800" stroke="#DFD6C0" stroke-width="1.5" fill="none"/>
+    </svg>
+    <svg class="side-wave-right" viewBox="0 0 80 800" preserveAspectRatio="none" fill="none">
+      <path d="M-10 0 C 48 130, 8 260, 42 400 C 74 530, 12 670, 46 800 L -10 800 Z" fill="#EAE3D2" opacity="0.55"/>
+      <path d="M-6 40 C 34 170, 2 300, 30 430 C 56 555, 6 685, 32 800" stroke="#DFD6C0" stroke-width="1.5" fill="none"/>
+    </svg>
+
+    <!-- Top Utility Bar -->
+    <header class="relative z-10 flex items-center justify-between px-5 pt-3 safe-top">
+      <button id="btn-sound-toggle" onclick="toggleSound()" aria-label="Звук"
+        class="w-10 h-10 rounded-full bg-cardCream/90 border border-[#E2DAC7] flex items-center justify-center text-oliveDark shadow-sm active:scale-95 transition">
+        <svg id="icon-sound-on" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="icon-sound-off" class="w-5 h-5 hidden text-oliveMuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openModal('modal-dictionary')"
+          class="px-3.5 h-10 rounded-full bg-cardCream/90 border border-[#E2DAC7] flex items-center gap-1.5 text-xs font-semibold text-oliveDark shadow-sm active:scale-95 transition">
+          <svg class="w-4 h-4 text-olivePrimary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>Словарь (<span id="total-words-badge">388</span>)</span>
+        </button>
+
+        <button onclick="openModal('modal-install')" aria-label="Памятка установки"
+          class="w-10 h-10 rounded-full bg-cardCream/90 border border-[#E2DAC7] flex items-center justify-center text-oliveDark shadow-sm active:scale-95 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Brand Block Immediately Below Top Bar (Blue Box Position) -->
+    <div class="relative z-10 flex flex-col items-center text-center px-6 pt-1 pb-2 shrink-0">
+      <!-- Official Traced Calligraphy 'ب ر ل ك' -->
+      <svg class="w-[104px] h-[68px] text-olivePrimary mb-1.5" viewBox="44 8 1080 710" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="Бирлик каллиграфия">
+        <path d="M962,630 L925,674 L966,709 L1004,665 L964,630 Z"/>
+        <path d="M1111,449 L1107,463 L1099,479 L1092,489 L1077,504 L1061,515 L1042,524 L1014,532 L981,536 L943,537 L905,535 L884,532 L865,526 L854,519 L844,507 L838,494 L834,473 L834,450 L823,482 L818,507 L817,523 L821,548 L828,562 L842,576 L857,584 L887,592 L934,596 L968,595 L1006,591 L1033,584 L1049,577 L1070,563 L1083,550 L1094,534 L1102,517 L1108,496 L1111,476 Z"/>
+        <path d="M776,394 L770,443 L764,474 L755,505 L743,533 L727,559 L714,575 L687,601 L655,624 L689,624 L704,621 L724,614 L738,607 L752,597 L763,586 L769,577 L775,564 L781,544 L787,504 L787,455 L783,424 Z"/>
+        <path d="M303,251 L272,278 L255,298 L249,310 L248,322 L250,327 L257,333 L280,340 L284,345 L284,350 L282,354 L270,365 L237,379 L228,385 L224,390 L251,383 L281,372 L300,361 L313,346 L316,338 L316,331 L313,324 L306,317 L289,309 L282,303 L279,298 L279,289 L282,283 L300,261 Z"/>
+        <path d="M718,88 L708,103 L694,130 L685,155 L681,174 L680,218 L682,337 L680,393 L676,429 L671,448 L659,474 L638,504 L622,521 L604,536 L584,548 L566,555 L540,559 L526,558 L498,550 L480,539 L465,523 L455,504 L449,481 L448,451 L452,422 L459,396 L473,365 L457,384 L440,413 L429,441 L421,477 L420,519 L422,533 L429,558 L441,581 L457,599 L478,613 L506,622 L533,623 L559,617 L580,607 L606,588 L634,558 L655,527 L671,496 L682,469 L691,441 L700,401 L706,360 L711,277 L712,150 L715,107 Z"/>
+        <path d="M641,20 L621,37 L583,60 L500,98 L452,124 L429,141 L412,158 L401,173 L392,190 L387,204 L382,223 L376,259 L372,311 L372,423 L369,452 L363,473 L357,485 L351,494 L337,508 L323,517 L309,523 L294,527 L254,533 L181,538 L144,537 L120,534 L110,531 L98,524 L88,514 L81,501 L77,484 L77,457 L79,447 L74,454 L64,475 L58,497 L56,516 L59,543 L62,552 L72,569 L86,581 L96,586 L114,591 L146,595 L203,595 L240,591 L281,582 L309,570 L332,554 L352,534 L370,509 L384,481 L395,447 L398,430 L400,398 L401,253 L404,218 L406,208 L411,196 L422,184 L441,171 L467,159 L545,130 L567,119 L589,105 L611,85 L625,66 L635,45 Z"/>
+      </svg>
+
+      <h1 class="font-display font-extrabold text-[34px] leading-none tracking-[0.04em] text-oliveDark uppercase">
+        БИРЛИК <span class="font-bold text-olivePrimary">ALIAS</span>
+      </h1>
+      <p class="mt-2 text-[11.5px] font-bold tracking-[0.22em] text-oliveMuted uppercase">
+        ВЫБОР КОЛОДЫ
+      </p>
+    </div>
+
+    <!-- Center Deck Selection List (Centered Vertically in Remaining Space) -->
+    <main class="relative z-10 flex-1 flex flex-col justify-center px-6 max-w-md w-full mx-auto">
+      <div id="decks-container" class="flex flex-col gap-3">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </main>
+
+    <!-- Bottom Controls & Primary Play CTA -->
+    <footer class="relative z-10 px-6 pt-2 pb-4 safe-bottom max-w-md w-full mx-auto flex flex-col gap-3">
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="openModal('modal-teams')" class="pill-btn-outline h-12 px-4 flex items-center justify-center gap-2 text-[13.5px] font-bold">
+          <svg class="w-4 h-4 text-olivePrimary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Команды (<span id="home-teams-count">2</span>)</span>
+        </button>
+
+        <button onclick="openModal('modal-rules')" class="pill-btn-outline h-12 px-4 flex items-center justify-center gap-2 text-[13.5px] font-bold">
+          <svg class="w-4 h-4 text-olivePrimary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span id="home-rules-summary">60 сек • 25 оч.</span>
+        </button>
+      </div>
+
+      <button onclick="startNewMatch()" class="play-btn-primary w-full h-[58px] font-display font-extrabold text-[17px] tracking-[0.14em] uppercase flex items-center justify-center gap-2.5">
+        <span>ИГРАТЬ</span>
+      </button>
+    </footer>
+  </section>
+
+
+  <!-- =====================================================================
+       SCREEN 2: PRE-ROUND READY / SCOREBOARD
+  ====================================================================== -->
+  <section id="screen-ready" class="screen hidden-screen justify-between overflow-hidden">
+    <svg class="side-wave-left" viewBox="0 0 80 800" preserveAspectRatio="none" fill="none">
+      <path d="M-10 0 C 48 130, 8 260, 42 400 C 74 530, 12 670, 46 800 L -10 800 Z" fill="#EAE3D2" opacity="0.55"/>
+    </svg>
+    <svg class="side-wave-right" viewBox="0 0 80 800" preserveAspectRatio="none" fill="none">
+      <path d="M-10 0 C 48 130, 8 260, 42 400 C 74 530, 12 670, 46 800 L -10 800 Z" fill="#EAE3D2" opacity="0.55"/>
+    </svg>
+
+    <header class="relative z-10 flex items-center justify-between px-5 pt-3 safe-top">
+      <button onclick="confirmExitToMenu()" class="px-3.5 h-10 rounded-full bg-cardCream border border-[#E2DAC7] flex items-center gap-1.5 text-xs font-bold text-oliveDark active:scale-95 transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        <span>Меню</span>
+      </button>
+
+      <div class="text-xs font-bold uppercase tracking-[0.16em] text-oliveMuted">
+        Раунд <span id="ready-round-num">1</span> • Цель <span id="ready-target-score">25</span>
+      </div>
+
+      <div class="w-10"></div>
+    </header>
+
+    <main class="relative z-10 flex-1 flex flex-col justify-center px-6 max-w-md w-full mx-auto gap-5">
+      <!-- Scoreboard Card -->
+      <div class="bg-cardCream border border-[#E2DAC7] rounded-[28px] p-5 shadow-sm">
+        <div class="text-[11px] font-bold tracking-[0.18em] uppercase text-oliveMuted mb-3 text-center">
+          СЧЁТ КОМАНД
+        </div>
+        <div id="ready-scoreboard" class="flex flex-col gap-2.5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Active Team Turn Banner -->
+      <div class="bg-olivePrimary text-creamBg rounded-[28px] p-6 text-center shadow-md">
+        <div class="text-[11px] font-bold tracking-[0.2em] uppercase opacity-80 mb-1.5">
+          СЛЕДУЮЩИЙ ХОД
+        </div>
+        <h2 id="ready-active-team" class="font-display font-extrabold text-2xl tracking-wide mb-2">
+          Команда 1
+        </h2>
+        <p class="text-xs opacity-90 leading-relaxed">
+          Свайпайте круглую карточку <span class="font-bold underline">вверх</span> — если отгадано, или <span class="font-bold underline">вниз</span> — если пропуск.
+        </p>
+      </div>
+    </main>
+
+    <footer class="relative z-10 px-6 pb-4 safe-bottom max-w-md w-full mx-auto">
+      <button onclick="beginRound()" class="play-btn-primary w-full h-[58px] font-display font-extrabold text-[16px] tracking-[0.12em] uppercase">
+        НАЧАТЬ РАУНД (<span id="ready-timer-sec">60</span> СЕК)
+      </button>
+    </footer>
+  </section>
+
+
+  <!-- =====================================================================
+       SCREEN 3: ACTIVE GAMEPLAY (VERTICAL SWIPE UP / DOWN)
+  ====================================================================== -->
+  <section id="screen-play" class="screen hidden-screen justify-between overflow-hidden">
+    <!-- Top Olive Arc: ОТГАДАНО -->
+    <div id="top-guessed-arc" onclick="handleSwipeAction('guessed')"
+      class="game-top-arc relative z-10 pt-3 pb-6 px-5 safe-top flex flex-col items-center cursor-pointer">
+      <div class="w-full flex items-center justify-between mb-1">
+        <button onclick="event.stopPropagation(); confirmExitToMenu()"
+          class="px-3 h-8 rounded-full bg-creamBg/15 hover:bg-creamBg/25 flex items-center gap-1 text-xs font-semibold text-creamBg transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Меню</span>
+        </button>
+
+        <span id="play-team-badge" class="text-xs font-bold tracking-[0.14em] uppercase bg-creamBg/15 px-3 py-1 rounded-full">
+          Команда 1
+        </span>
+
+        <div class="w-14 text-right text-[11px] font-semibold opacity-75">
+          ↑ вверх
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 text-[12px] font-extrabold tracking-[0.2em] uppercase mt-1">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+        <span>ОТГАДАНО</span>
+      </div>
+      <div id="play-guessed-count" class="font-display font-extrabold text-[36px] leading-none mt-1">
+        0
+      </div>
+    </div>
+
+    <!-- Center Area: Circular Word Card -->
+    <div class="relative flex-1 flex items-center justify-center px-4">
+      <!-- Subtle Swipe Direction Guides -->
+      <div class="absolute inset-x-0 top-3 flex justify-center pointer-events-none opacity-35">
+        <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-olivePrimary">▲ Свайп вверх (+1)</span>
+      </div>
+      <div class="absolute inset-x-0 bottom-3 flex justify-center pointer-events-none opacity-35">
+        <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-oliveMuted">▼ Свайп вниз (пропуск)</span>
+      </div>
+
+      <!-- Draggable Circular Card -->
+      <div id="word-card" class="word-circle-card flex flex-col items-center justify-center px-7 py-6 text-center">
+        <!-- Special Mode Badge (when Extended Mode enabled) -->
+        <div id="special-mode-badge" class="hidden mb-2 px-3 py-1 rounded-full bg-olivePrimary/10 text-olivePrimary text-[10.5px] font-extrabold tracking-[0.12em] uppercase">
+          🚫 ТАБУ
+        </div>
+
+        <!-- Deck Tag -->
+        <div id="card-deck-tag" class="text-[10px] font-bold tracking-[0.18em] uppercase text-oliveMuted mb-2">
+          БАЗОВЫЙ ИСЛАМ
+        </div>
+
+        <!-- Main Word -->
+        <div id="card-word-text" class="font-display font-extrabold text-oliveDark uppercase leading-tight tracking-wide break-words max-w-full">
+          ШАХАДА
+        </div>
+
+        <!-- Taboo Words Box (only visible when special mode === 'taboo') -->
+        <div id="card-taboo-box" class="hidden mt-2.5 px-3 py-1.5 rounded-2xl bg-[#EFE9D8] border border-[#DFD5BC]">
+          <div class="text-[9.5px] font-extrabold uppercase tracking-wider text-[#8C3B2B]">Нельзя говорить:</div>
+          <div id="card-taboo-words" class="text-[11.5px] font-semibold text-oliveDark mt-0.5">
+            вера, столп, свидетельство
+          </div>
+        </div>
+
+        <!-- Hidden-by-default Hint Toggle Button -->
+        <button id="btn-toggle-hint" onclick="event.stopPropagation(); toggleHint()"
+          class="mt-3.5 px-3.5 py-1.5 rounded-full bg-[#EFEAD9] hover:bg-[#E5DEC9] text-olivePrimary text-xs font-bold flex items-center gap-1.5 transition active:scale-95">
+          <span class="w-4 h-4 rounded-full bg-olivePrimary text-creamBg text-[10px] font-extrabold inline-flex items-center justify-center">?</span>
+          <span>Подсказка</span>
+        </button>
+
+        <!-- Revealed Hint Text -->
+        <p id="card-hint-text" class="hidden mt-2.5 text-[12px] leading-snug text-oliveMuted font-medium max-w-[235px]">
+          Свидетельство единобожия и пророческой миссии Мухаммада (мир ему).
+        </p>
+      </div>
+    </div>
+
+    <!-- Bottom Sand Arc: ПРОПУЩЕНО + PAUSE + TIMER -->
+    <div id="bottom-skipped-arc" onclick="handleSwipeAction('skipped')"
+      class="game-bottom-arc relative z-10 pt-5 pb-4 px-6 safe-bottom flex flex-col items-center cursor-pointer">
+      <div id="play-skipped-count" class="font-display font-extrabold text-[32px] leading-none text-oliveDark">
+        0
+      </div>
+      <div class="flex items-center gap-1.5 text-[12px] font-extrabold tracking-[0.2em] uppercase text-oliveDark mt-1">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+        <span>ПРОПУЩЕНО</span>
+      </div>
+
+      <!-- Pause & Timer Row -->
+      <div class="w-full max-w-sm flex items-center justify-between mt-3 pt-2.5 border-t border-oliveDark/15">
+        <button onclick="event.stopPropagation(); togglePause()"
+          class="px-4 py-1.5 rounded-full bg-oliveDark/10 hover:bg-oliveDark/15 text-oliveDark text-xs font-extrabold tracking-[0.14em] uppercase transition active:scale-95">
+          ПАУЗА
+        </button>
+
+        <div id="play-last-word-banner" class="hidden text-[11px] font-extrabold uppercase tracking-wider text-olivePrimary animate-pulse">
+          ПОСЛЕДНЕЕ СЛОВО ДЛЯ ВСЕХ!
+        </div>
+
+        <div class="flex items-center gap-1.5 font-display font-extrabold text-xl text-oliveDark tabular-nums">
+          <svg class="w-4 h-4 text-olivePrimary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span id="play-timer-display">01:00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="pause-overlay" class="hidden absolute inset-0 z-40 bg-creamBg/95 backdrop-blur-sm flex flex-col items-center justify-center px-6 text-center">
+      <div class="w-16 h-16 rounded-full bg-olivePrimary text-creamBg flex items-center justify-center mb-4 shadow-md">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+          <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+        </svg>
+      </div>
+      <h3 class="font-display font-extrabold text-2xl text-oliveDark uppercase tracking-wide mb-2">
+        ПАУЗА
+      </h3>
+      <p class="text-sm text-oliveMuted mb-7 max-w-xs">
+        Таймер остановлен. Карточка скрыта до продолжения игры.
+      </p>
+      <div class="flex flex-col gap-3 w-full max-w-xs">
+        <button onclick="togglePause()" class="play-btn-primary w-full h-14 font-display font-extrabold text-sm tracking-[0.14em] uppercase">
+          ПРОДОЛЖИТЬ
+        </button>
+        <button onclick="confirmExitToMenu()" class="pill-btn-outline w-full h-12 font-bold text-sm">
+          Выйти в главное меню
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       SCREEN 4: ROUND REVIEW & MANUAL SCORE ADJUSTMENT
+  ====================================================================== -->
+  <section id="screen-review" class="screen hidden-screen justify-between overflow-hidden">
+    <header class="relative z-10 px-6 pt-4 pb-3 safe-top text-center border-b border-[#E2DAC7] bg-cardCream/70">
+      <div class="text-[11px] font-bold tracking-[0.2em] uppercase text-oliveMuted">
+        ИТОГИ РАУНДА • <span id="review-team-name">Команда 1</span>
+      </div>
+      <h2 class="font-display font-extrabold text-2xl text-oliveDark mt-1">
+        Результат: <span id="review-net-score" class="text-olivePrimary">+0</span>
+      </h2>
+      <p class="text-xs text-oliveMuted mt-0.5">
+        Нажмите на слово, чтобы изменить его статус вручную
+      </p>
+    </header>
+
+    <main id="review-words-list" class="relative z-10 flex-1 overflow-y-auto clean-scroll px-5 py-4 max-w-md w-full mx-auto flex flex-col gap-2.5">
+      <!-- Rendered dynamically -->
+    </main>
+
+    <!-- Last Word Winner Picker (when Last Word For All is active & guessed) -->
+    <div id="last-word-picker-box" class="hidden relative z-10 px-5 py-3 bg-[#EFE9D8] border-t border-[#DFD5BC] max-w-md w-full mx-auto">
+      <div class="text-xs font-extrabold text-oliveDark mb-2 text-center">
+        Кто отгадал «Последнее слово для всех»? (+1 балл)
+      </div>
+      <div id="last-word-teams-buttons" class="flex flex-wrap justify-center gap-2">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+    <footer class="relative z-10 px-6 pt-3 pb-4 safe-bottom max-w-md w-full mx-auto bg-creamBg border-t border-[#E2DAC7]">
+      <button onclick="commitRoundAndContinue()" class="play-btn-primary w-full h-[56px] font-display font-extrabold text-[15px] tracking-[0.14em] uppercase">
+        ПОДТВЕРДИТЬ И ДАЛЕЕ
+      </button>
+    </footer>
+  </section>
+
+
+  <!-- =====================================================================
+       SCREEN 5: VICTORY PODIUM
+  ====================================================================== -->
+  <section id="screen-victory" class="screen hidden-screen justify-between overflow-hidden">
+    <svg class="side-wave-left" viewBox="0 0 80 800" preserveAspectRatio="none" fill="none">
+      <path d="M-10 0 C 48 130, 8 260, 42 400 C 74 530, 12 670, 46 800 L -10 800 Z" fill="#EAE3D2" opacity="0.6"/>
+    </svg>
+    <svg class="side-wave-right" viewBox="0 0 80 800" preserveAspectRatio="none" fill="none">
+      <path d="M-10 0 C 48 130, 8 260, 42 400 C 74 530, 12 670, 46 800 L -10 800 Z" fill="#EAE3D2" opacity="0.6"/>
+    </svg>
+
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-6 max-w-md w-full mx-auto text-center">
+      <!-- Official Calligraphy Medal -->
+      <div class="w-24 h-24 rounded-full bg-olivePrimary text-creamBg flex items-center justify-center shadow-lg mb-5">
+        <svg class="w-16 h-11" viewBox="44 8 1080 710" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M962,630 L925,674 L966,709 L1004,665 L964,630 Z"/>
+          <path d="M1111,449 L1107,463 L1099,479 L1092,489 L1077,504 L1061,515 L1042,524 L1014,532 L981,536 L943,537 L905,535 L884,532 L865,526 L854,519 L844,507 L838,494 L834,473 L834,450 L823,482 L818,507 L817,523 L821,548 L828,562 L842,576 L857,584 L887,592 L934,596 L968,595 L1006,591 L1033,584 L1049,577 L1070,563 L1083,550 L1094,534 L1102,517 L1108,496 L1111,476 Z"/>
+          <path d="M776,394 L770,443 L764,474 L755,505 L743,533 L727,559 L714,575 L687,601 L655,624 L689,624 L704,621 L724,614 L738,607 L752,597 L763,586 L769,577 L775,564 L781,544 L787,504 L787,455 L783,424 Z"/>
+          <path d="M303,251 L272,278 L255,298 L249,310 L248,322 L250,327 L257,333 L280,340 L284,345 L284,350 L282,354 L270,365 L237,379 L228,385 L224,390 L251,383 L281,372 L300,361 L313,346 L316,338 L316,331 L313,324 L306,317 L289,309 L282,303 L279,298 L279,289 L282,283 L300,261 Z"/>
+          <path d="M718,88 L708,103 L694,130 L685,155 L681,174 L680,218 L682,337 L680,393 L676,429 L671,448 L659,474 L638,504 L622,521 L604,536 L584,548 L566,555 L540,559 L526,558 L498,550 L480,539 L465,523 L455,504 L449,481 L448,451 L452,422 L459,396 L473,365 L457,384 L440,413 L429,441 L421,477 L420,519 L422,533 L429,558 L441,581 L457,599 L478,613 L506,622 L533,623 L559,617 L580,607 L606,588 L634,558 L655,527 L671,496 L682,469 L691,441 L700,401 L706,360 L711,277 L712,150 L715,107 Z"/>
+          <path d="M641,20 L621,37 L583,60 L500,98 L452,124 L429,141 L412,158 L401,173 L392,190 L387,204 L382,223 L376,259 L372,311 L372,423 L369,452 L363,473 L357,485 L351,494 L337,508 L323,517 L309,523 L294,527 L254,533 L181,538 L144,537 L120,534 L110,531 L98,524 L88,514 L81,501 L77,484 L77,457 L79,447 L74,454 L64,475 L58,497 L56,516 L59,543 L62,552 L72,569 L86,581 L96,586 L114,591 L146,595 L203,595 L240,591 L281,582 L309,570 L332,554 L352,534 L370,509 L384,481 L395,447 L398,430 L400,398 L401,253 L404,218 L406,208 L411,196 L422,184 L441,171 L467,159 L545,130 L567,119 L589,105 L611,85 L625,66 L635,45 Z"/>
+        </svg>
+      </div>
+
+      <div class="text-xs font-extrabold tracking-[0.22em] uppercase text-olivePrimary mb-1">
+        МАШААЛЛАХ! ПОБЕДА!
+      </div>
+      <h1 id="victory-winner-name" class="font-display font-extrabold text-3xl text-oliveDark mb-1">
+        Команда 1
+      </h1>
+      <p class="text-sm text-oliveMuted mb-6">
+        Набрано <span id="victory-winner-score" class="font-bold text-oliveDark">25</span> очков!
+      </p>
+
+      <!-- Final Standings -->
+      <div id="victory-podium-list" class="w-full bg-cardCream border border-[#E2DAC7] rounded-[28px] p-5 flex flex-col gap-2.5 shadow-sm text-left">
+        <!-- Rendered dynamically -->
+      </div>
+    </main>
+
+    <footer class="relative z-10 px-6 pb-4 safe-bottom max-w-md w-full mx-auto flex flex-col gap-2.5">
+      <button onclick="startNewMatch()" class="play-btn-primary w-full h-[56px] font-display font-extrabold text-[15px] tracking-[0.14em] uppercase">
+        ИГРАТЬ СНОВА
+      </button>
+      <button onclick="showScreen('screen-home')" class="pill-btn-outline w-full h-12 font-bold text-sm">
+        В главное меню
+      </button>
+    </footer>
+  </section>
+
+
+  <!-- =====================================================================
+       MODAL 1: TEAMS SETUP (2–4 TEAMS + CRIMEAN NAME GENERATOR)
+  ====================================================================== -->
+  <div id="modal-teams" class="hidden fixed inset-0 z-50 bg-oliveDark/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div class="bg-creamBg border border-[#E2DAC7] rounded-[30px] w-full max-w-md p-6 shadow-xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display font-extrabold text-lg text-oliveDark uppercase tracking-wide">
+          Команды (2–4)
+        </h3>
+        <button onclick="closeModal('modal-teams')" class="w-9 h-9 rounded-full bg-cardCream border border-[#E2DAC7] flex items-center justify-center text-oliveDark font-bold">
+          ✕
+        </button>
+      </div>
+
+      <div id="teams-inputs-list" class="flex flex-col gap-2.5 mb-4">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <div class="flex items-center gap-2.5 mb-5">
+        <button id="btn-add-team" onclick="addTeam()"
+          class="flex-1 h-11 rounded-full bg-cardCream border border-[#DCD3BE] text-xs font-bold text-oliveDark hover:bg-[#EFEAD9] transition">
+          + Добавить команду
+        </button>
+        <button onclick="randomizeTeamNames()"
+          class="flex-1 h-11 rounded-full bg-cardCream border border-[#DCD3BE] text-xs font-bold text-olivePrimary hover:bg-[#EFEAD9] transition">
+          🎲 Крымские названия
+        </button>
+      </div>
+
+      <button onclick="closeModal('modal-teams')" class="play-btn-primary w-full h-12 font-display font-extrabold text-sm tracking-[0.14em] uppercase">
+        ГОТОВО
+      </button>
+    </div>
+  </div>
+
+
+  <!-- =====================================================================
+       MODAL 2: GAME RULES & EXTENDED MODE
+  ====================================================================== -->
+  <div id="modal-rules" class="hidden fixed inset-0 z-50 bg-oliveDark/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div class="bg-creamBg border border-[#E2DAC7] rounded-[30px] w-full max-w-md p-6 shadow-xl max-h-[88vh] overflow-y-auto clean-scroll">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display font-extrabold text-lg text-oliveDark uppercase tracking-wide">
+          Настройки игры
+        </h3>
+        <button onclick="closeModal('modal-rules')" class="w-9 h-9 rounded-full bg-cardCream border border-[#E2DAC7] flex items-center justify-center text-oliveDark font-bold">
+          ✕
+        </button>
+      </div>
+
+      <!-- Round Duration -->
+      <div class="mb-4">
+        <label class="block text-xs font-bold uppercase tracking-wider text-oliveMuted mb-2">
+          Время раунда (секунды)
+        </label>
+        <div class="grid grid-cols-3 gap-2" id="opt-timer">
+          <button onclick="setOption('roundTime', 30)" data-val="30" class="opt-btn h-11 rounded-2xl border font-bold text-sm">30 сек</button>
+          <button onclick="setOption('roundTime', 60)" data-val="60" class="opt-btn h-11 rounded-2xl border font-bold text-sm">60 сек</button>
+          <button onclick="setOption('roundTime', 90)" data-val="90" class="opt-btn h-11 rounded-2xl border font-bold text-sm">90 сек</button>
+        </div>
+      </div>
+
+      <!-- Target Score -->
+      <div class="mb-4">
+        <label class="block text-xs font-bold uppercase tracking-wider text-oliveMuted mb-2">
+          Очков для победы
+        </label>
+        <div class="grid grid-cols-4 gap-2" id="opt-score">
+          <button onclick="setOption('targetScore', 15)" data-val="15" class="opt-btn h-11 rounded-2xl border font-bold text-sm">15</button>
+          <button onclick="setOption('targetScore', 25)" data-val="25" class="opt-btn h-11 rounded-2xl border font-bold text-sm">25</button>
+          <button onclick="setOption('targetScore', 40)" data-val="40" class="opt-btn h-11 rounded-2xl border font-bold text-sm">40</button>
+          <button onclick="setOption('targetScore', 60)" data-val="60" class="opt-btn h-11 rounded-2xl border font-bold text-sm">60</button>
+        </div>
+      </div>
+
+      <!-- Toggles -->
+      <div class="flex flex-col gap-3 mb-5">
+        <label class="flex items-center justify-between p-3.5 rounded-2xl bg-cardCream border border-[#E2DAC7] cursor-pointer">
+          <div>
+            <div class="text-sm font-bold text-oliveDark">Штраф за пропуск (-1)</div>
+            <div class="text-[11px] text-oliveMuted">Снимать 1 балл за пропущенное слово</div>
+          </div>
+          <input id="chk-skip-penalty" type="checkbox" onchange="toggleBoolOption('skipPenalty', this.checked)"
+            class="w-5 h-5 accent-[#465236] rounded cursor-pointer" />
+        </label>
+
+        <label class="flex items-center justify-between p-3.5 rounded-2xl bg-cardCream border border-[#E2DAC7] cursor-pointer">
+          <div>
+            <div class="text-sm font-bold text-oliveDark">Последнее слово для всех</div>
+            <div class="text-[11px] text-oliveMuted">После истечения таймера отгадывают все</div>
+          </div>
+          <input id="chk-last-word" type="checkbox" checked onchange="toggleBoolOption('lastWordForAll', this.checked)"
+            class="w-5 h-5 accent-[#465236] rounded cursor-pointer" />
+        </label>
+
+        <label class="flex items-center justify-between p-3.5 rounded-2xl bg-cardCream border border-[#E2DAC7] cursor-pointer">
+          <div>
+            <div class="text-sm font-bold text-oliveDark">Расширенный режим</div>
+            <div class="text-[11px] text-oliveMuted">Спецкарточки: Табу, Жесты, Одним словом, Вопросы, Блиц +2</div>
+          </div>
+          <input id="chk-extended" type="checkbox" onchange="toggleBoolOption('extendedMode', this.checked)"
+            class="w-5 h-5 accent-[#465236] rounded cursor-pointer" />
+        </label>
+      </div>
+
+      <button onclick="closeModal('modal-rules')" class="play-btn-primary w-full h-12 font-display font-extrabold text-sm tracking-[0.14em] uppercase">
+        СОХРАНИТЬ
+      </button>
+    </div>
+  </div>
+
+
+  <!-- =====================================================================
+       MODAL 3: DICTIONARY BROWSER (ALL 388 CARDS)
+  ====================================================================== -->
+  <div id="modal-dictionary" class="hidden fixed inset-0 z-50 bg-oliveDark/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div class="bg-creamBg border border-[#E2DAC7] rounded-[30px] w-full max-w-md p-5 shadow-xl h-[84vh] flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-display font-extrabold text-lg text-oliveDark uppercase tracking-wide">
+          Словарь (<span id="dict-count-label">388</span>)
+        </h3>
+        <button onclick="closeModal('modal-dictionary')" class="w-9 h-9 rounded-full bg-cardCream border border-[#E2DAC7] flex items-center justify-center text-oliveDark font-bold">
+          ✕
+        </button>
+      </div>
+
+      <input id="dict-search-input" type="text" oninput="renderDictionary()" placeholder="Поиск слова или значения..."
+        class="w-full h-11 px-4 rounded-2xl bg-cardCream border border-[#DCD3BE] text-sm text-oliveDark placeholder:text-oliveMuted focus:outline-none focus:border-olivePrimary mb-2.5" />
+
+      <div class="flex gap-1.5 overflow-x-auto pb-2 mb-2 clean-scroll shrink-0" id="dict-filter-tabs">
+        <button onclick="setDictFilter('all')" data-filter="all" class="dict-tab px-3 py-1.5 rounded-full text-xs font-bold shrink-0">Все</button>
+        <button onclick="setDictFilter('basic')" data-filter="basic" class="dict-tab px-3 py-1.5 rounded-full text-xs font-bold shrink-0">Базовый ислам</button>
+        <button onclick="setDictFilter('history')" data-filter="history" class="dict-tab px-3 py-1.5 rounded-full text-xs font-bold shrink-0">История и Сира</button>
+        <button onclick="setDictFilter('crimea')" data-filter="crimea" class="dict-tab px-3 py-1.5 rounded-full text-xs font-bold shrink-0">Крым</button>
+        <button onclick="setDictFilter('birlik')" data-filter="birlik" class="dict-tab px-3 py-1.5 rounded-full text-xs font-bold shrink-0">Бирлик</button>
+      </div>
+
+      <div id="dict-list-container" class="flex-1 overflow-y-auto clean-scroll flex flex-col gap-2 pr-1">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =====================================================================
+       MODAL 4: PWA / TELEGRAM INSTALL & RULES GUIDE
+  ====================================================================== -->
+  <div id="modal-install" class="hidden fixed inset-0 z-50 bg-oliveDark/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div class="bg-creamBg border border-[#E2DAC7] rounded-[30px] w-full max-w-md p-6 shadow-xl max-h-[86vh] overflow-y-auto clean-scroll">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-display font-extrabold text-lg text-oliveDark uppercase tracking-wide">
+          Как играть и установить
+        </h3>
+        <button onclick="closeModal('modal-install')" class="w-9 h-9 rounded-full bg-cardCream border border-[#E2DAC7] flex items-center justify-center text-oliveDark font-bold">
+          ✕
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-3 text-xs text-oliveDark leading-relaxed mb-5">
+        <div class="p-3.5 rounded-2xl bg-cardCream border border-[#E2DAC7]">
+          <div class="font-extrabold text-olivePrimary uppercase tracking-wider mb-1">1. Правила игры</div>
+          Объясняйте слово своей команде без однокоренных слов и прямого перевода. Свайп круглой карточки <b>вверх</b> — отгадано (+1 балл), <b>вниз</b> — пропуск. Нажмите <b>«? Подсказка»</b>, если нужно посмотреть значение термина.
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-cardCream border border-[#E2DAC7]">
+          <div class="font-extrabold text-olivePrimary uppercase tracking-wider mb-1">2. Установка на iPhone (PWA)</div>
+          Откройте игру в <b>Safari</b> → нажмите кнопку <b>«Поделиться»</b> (квадрат со стрелкой вверх) → выберите <b>«На экран „Домой“»</b>. Игра появится как отдельное приложение и будет работать даже в горах без интернета.
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-cardCream border border-[#E2DAC7]">
+          <div class="font-extrabold text-olivePrimary uppercase tracking-wider mb-1">3. Запуск в Telegram Mini App</div>
+          Разместите этот HTML-файл на любом HTTPS-хостинге (GitHub Pages, Vercel, Netlify) и привяжите ссылку к боту через <b>@BotFather</b> (/newapp).
+        </div>
+      </div>
+
+      <button onclick="closeModal('modal-install')" class="play-btn-primary w-full h-12 font-display font-extrabold text-sm tracking-[0.14em] uppercase">
+        ПОНЯТНО
+      </button>
+    </div>
+  </div>
+
+  <!-- Custom Toast Notification (No alert() used) -->
+  <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toast-msg" class="px-4 py-2 rounded-full bg-oliveDark text-creamBg text-xs font-bold shadow-lg whitespace-nowrap">
+      Сообщение
+    </div>
+  </div>
+
+
+  <!-- =====================================================================
+       JAVASCRIPT: TELEGRAM SDK, AUDIO SYNTH, 388 WORDS DB & SWIPE ENGINE
+  ====================================================================== -->
+  <script>
+    /*************************************************************************
+     * 1. TELEGRAM MINI APP & PWA INITIALIZATION
+     *************************************************************************/
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+
+    function initTelegram() {
+      if (!tg) return;
+      try {
+        tg.ready();
+        tg.expand();
+        if (tg.setHeaderColor) tg.setHeaderColor('#F5F1E6');
+        if (tg.setBackgroundColor) tg.setBackgroundColor('#F5F1E6');
+      } catch (e) {
+        console.warn('Telegram WebApp init skipped:', e);
+      }
+    }
+
+    function triggerHaptic(type = 'light') {
+      try {
+        if (tg && tg.HapticFeedback) {
+          if (type === 'success' || type === 'warning' || type === 'error') {
+            tg.HapticFeedback.notificationOccurred(type);
+          } else {
+            tg.HapticFeedback.impactOccurred(type);
+          }
+        } else if (navigator.vibrate) {
+          navigator.vibrate(type === 'success' ? [25, 30, 40] : 18);
+        }
+      } catch (e) {}
+    }
+
+    /*************************************************************************
+     * 2. WEB AUDIO API SOUND SYNTHESIZER (NO EXTERNAL AUDIO URLS)
+     *************************************************************************/
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, duration = 0.12, type = 'sine', gainVal = 0.14, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        ensureAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch (e) {}
+    }
+
+    const sfx = {
+      tap: () => playTone(520, 0.07, 'sine', 0.09),
+      guessed: () => {
+        playTone(587.33, 0.11, 'triangle', 0.15, 0);
+        playTone(880, 0.16, 'triangle', 0.15, 0.07);
+      },
+      skipped: () => {
+        playTone(340, 0.11, 'sine', 0.12, 0);
+        playTone(250, 0.15, 'sine', 0.12, 0.07);
+      },
+      tick: () => playTone(760, 0.05, 'sine', 0.08),
+      timeUp: () => {
+        playTone(523.25, 0.16, 'triangle', 0.18, 0);
+        playTone(659.25, 0.16, 'triangle', 0.18, 0.14);
+        playTone(783.99, 0.28, 'triangle', 0.2, 0.28);
+      },
+      win: () => {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+          playTone(f, 0.22, 'triangle', 0.18, idx * 0.11);
+        });
+      }
+    };
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('icon-sound-on').classList.toggle('hidden', !soundEnabled);
+      document.getElementById('icon-sound-off').classList.toggle('hidden', soundEnabled);
+      if (soundEnabled) sfx.tap();
+      showToast(soundEnabled ? 'Звук включён' : 'Звук выключен');
+    }
+
+    /*************************************************************************
+     * 3. DECK METADATA & 388-WORD CURATED DATABASE
+     *************************************************************************/
+    const DECKS = [
+      {
+        id: 'basic',
+        label: 'БАЗОВЫЙ ИСЛАМ',
+        iconSvg: `
+          <svg class="w-7 h-7 text-olivePrimary shrink-0" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 4.5 C16.8 5.8, 16.8 7.6, 18 8.8 C19.2 7.6, 19.2 5.8, 18 4.5 Z"/>
+            <line x1="18" y1="8.8" x2="18" y2="11.5"/>
+            <path d="M8.5 23 C8.5 16.5, 13.5 13, 18 11.5 C22.5 13, 27.5 16.5, 27.5 23 Z"/>
+            <path d="M6 25.5 L30 25.5"/>
+            <path d="M9.5 23 L9.5 25.5 M26.5 23 L26.5 25.5"/>
+          </svg>
+        `
+      },
+      {
+        id: 'history',
+        label: 'ИСТОРИЯ И СИРА',
+        iconSvg: `
+          <svg class="w-7 h-7 text-olivePrimary shrink-0" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 10.5 C10 9.5, 14.5 10.2, 18 12.2 C21.5 10.2, 26 9.5, 30 10.5 L30 24.5 C26 23.5, 21.5 24.2, 18 26.2 C14.5 24.2, 10 23.5, 6 24.5 Z"/>
+            <line x1="18" y1="12.2" x2="18" y2="26.2"/>
+            <path d="M9.5 14.5 C12 14.2, 14 14.6, 15.5 15.3 M9.5 18 C12 17.7, 14 18.1, 15.5 18.8 M20.5 15.3 C22 14.6, 24 14.2, 26.5 14.5 M20.5 18.8 C22 18.1, 24 17.7, 26.5 18"/>
+          </svg>
+        `
+      },
+      {
+        id: 'crimea',
+        label: 'КРЫМСКАЯ КУЛЬТУРА',
+        // Exact geographical silhouette of the Crimean Peninsula
+        iconSvg: `
+          <svg class="w-8 h-7 text-olivePrimary shrink-0" viewBox="0 5 1280 815" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1279,372 L1271,367 L1270,357 L1264,350 L1258,350 L1255,356 L1246,356 L1228,342 L1220,342 L1214,347 L1209,347 L1199,342 L1197,338 L1192,337 L1189,333 L1185,336 L1176,336 L1173,332 L1126,338 L1108,346 L1105,349 L1105,366 L1100,372 L1087,380 L1072,380 L1063,376 L1045,362 L1036,350 L1036,345 L1043,341 L1043,338 L1036,335 L1032,336 L1027,343 L1030,350 L1025,354 L1020,353 L1019,360 L1006,370 L1010,375 L1010,379 L1007,384 L1000,388 L1000,393 L997,396 L968,402 L938,418 L918,410 L892,388 L898,399 L901,399 L906,405 L909,405 L920,414 L918,420 L912,426 L902,430 L893,428 L884,418 L863,410 L838,393 L826,392 L822,396 L812,393 L797,379 L785,353 L789,344 L804,337 L810,328 L807,312 L799,295 L799,288 L793,276 L787,271 L785,264 L773,256 L770,243 L749,244 L733,228 L739,214 L721,220 L695,222 L694,219 L709,195 L700,182 L692,180 L692,183 L677,190 L673,189 L675,169 L694,157 L701,164 L711,150 L708,147 L701,148 L692,156 L685,157 L681,148 L671,143 L658,151 L651,149 L641,155 L645,171 L627,169 L625,165 L629,161 L637,162 L636,158 L628,156 L623,149 L609,144 L608,148 L603,149 L601,146 L608,139 L605,134 L599,134 L595,127 L587,124 L597,114 L596,111 L584,119 L576,120 L573,116 L584,107 L584,104 L571,111 L574,100 L584,96 L582,85 L591,82 L589,77 L584,78 L581,74 L585,68 L595,67 L601,60 L608,59 L610,55 L599,49 L598,42 L589,36 L586,31 L561,21 L547,9 L539,8 L536,11 L545,25 L540,34 L518,35 L517,45 L513,47 L510,55 L524,62 L528,69 L513,70 L504,76 L500,82 L494,81 L494,76 L481,73 L463,74 L465,78 L479,79 L496,86 L486,93 L479,89 L463,92 L456,88 L434,89 L425,94 L424,104 L420,104 L417,97 L403,91 L410,83 L416,85 L433,80 L432,76 L418,76 L409,79 L404,76 L401,81 L397,81 L393,91 L389,93 L389,105 L385,109 L378,108 L374,113 L351,123 L352,130 L345,138 L345,147 L339,154 L331,158 L322,158 L322,167 L330,174 L322,182 L322,185 L311,189 L298,200 L292,202 L287,210 L277,214 L268,225 L259,230 L248,244 L231,246 L236,249 L250,247 L260,235 L283,221 L293,210 L306,204 L320,192 L325,193 L325,197 L334,193 L338,196 L333,200 L336,205 L330,206 L326,214 L318,220 L312,232 L292,250 L282,254 L276,264 L264,273 L249,296 L241,297 L218,313 L210,322 L195,328 L178,342 L152,350 L118,354 L105,358 L92,358 L70,367 L62,367 L55,361 L42,358 L27,361 L6,374 L3,380 L11,384 L12,388 L22,395 L32,394 L35,389 L50,393 L57,402 L83,407 L99,414 L117,428 L138,452 L173,480 L232,516 L247,534 L250,552 L248,579 L236,603 L233,619 L239,628 L252,638 L271,659 L275,667 L283,672 L301,680 L309,693 L309,707 L305,717 L309,731 L317,745 L335,763 L346,766 L360,773 L381,778 L385,786 L402,796 L407,802 L421,806 L432,812 L463,816 L474,812 L483,815 L525,808 L545,800 L560,788 L595,773 L614,761 L633,742 L679,711 L694,705 L711,705 L744,686 L798,660 L822,645 L847,623 L861,603 L875,595 L883,581 L895,571 L911,564 L916,568 L919,561 L944,548 L955,546 L962,537 L965,538 L975,546 L986,549 L1019,538 L1049,537 L1067,531 L1077,521 L1085,522 L1096,515 L1107,515 L1124,522 L1153,517 L1164,519 L1182,530 L1186,527 L1196,530 L1212,514 L1237,507 L1254,499 L1266,483 L1266,472 L1277,462 L1278,448 L1270,435 L1256,429 L1260,425 L1259,418 L1246,416 L1244,412 L1252,406 L1269,405 L1269,398 L1275,387 L1278,376 Z"/>
+            <path d="M597,114 L599,116 L608,116 L611,112 L606,108 L600,111 Z"/>
+            <path d="M634,119 L625,121 L624,126 L632,126 L637,120 Z"/>
+            <path d="M982,369 L983,372 L1000,368 L1009,359 L1018,342 L1035,326 L1031,324 L1017,335 L999,359 Z"/>
+            <path d="M1069,310 L1087,295 L1108,269 L1102,268 L1076,300 L1043,316 L1045,320 Z"/>
+            <path d="M1111,264 L1116,265 L1139,237 L1164,199 L1185,171 L1206,149 L1246,115 L1246,111 L1233,119 L1176,177 L1147,219 L1112,258 Z"/>
+            <path d="M1249,109 L1253,109 L1264,95 L1263,91 L1258,95 Z"/>
+            <path d="M1275,77 L1265,86 L1268,89 L1277,78 Z"/>
+          </svg>
+        `
+      },
+      {
+        id: 'birlik',
+        label: 'МОЛОДЁЖЬ БИРЛИК',
+        // Circular #465236 Badge with Exact Traced Calligraphy 'ب ر ل ك' in #F5F1E6
+        iconSvg: `
+          <div class="w-8 h-8 rounded-full bg-olivePrimary flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-6 h-4 text-creamBg" viewBox="44 8 1080 710" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M962,630 L925,674 L966,709 L1004,665 L964,630 Z"/>
+              <path d="M1111,449 L1107,463 L1099,479 L1092,489 L1077,504 L1061,515 L1042,524 L1014,532 L981,536 L943,537 L905,535 L884,532 L865,526 L854,519 L844,507 L838,494 L834,473 L834,450 L823,482 L818,507 L817,523 L821,548 L828,562 L842,576 L857,584 L887,592 L934,596 L968,595 L1006,591 L1033,584 L1049,577 L1070,563 L1083,550 L1094,534 L1102,517 L1108,496 L1111,476 Z"/>
+              <path d="M776,394 L770,443 L764,474 L755,505 L743,533 L727,559 L714,575 L687,601 L655,624 L689,624 L704,621 L724,614 L738,607 L752,597 L763,586 L769,577 L775,564 L781,544 L787,504 L787,455 L783,424 Z"/>
+              <path d="M303,251 L272,278 L255,298 L249,310 L248,322 L250,327 L257,333 L280,340 L284,345 L284,350 L282,354 L270,365 L237,379 L228,385 L224,390 L251,383 L281,372 L300,361 L313,346 L316,338 L316,331 L313,324 L306,317 L289,309 L282,303 L279,298 L279,289 L282,283 L300,261 Z"/>
+              <path d="M718,88 L708,103 L694,130 L685,155 L681,174 L680,218 L682,337 L680,393 L676,429 L671,448 L659,474 L638,504 L622,521 L604,536 L584,548 L566,555 L540,559 L526,558 L498,550 L480,539 L465,523 L455,504 L449,481 L448,451 L452,422 L459,396 L473,365 L457,384 L440,413 L429,441 L421,477 L420,519 L422,533 L429,558 L441,581 L457,599 L478,613 L506,622 L533,623 L559,617 L580,607 L606,588 L634,558 L655,527 L671,496 L682,469 L691,441 L700,401 L706,360 L711,277 L712,150 L715,107 Z"/>
+              <path d="M641,20 L621,37 L583,60 L500,98 L452,124 L429,141 L412,158 L401,173 L392,190 L387,204 L382,223 L376,259 L372,311 L372,423 L369,452 L363,473 L357,485 L351,494 L337,508 L323,517 L309,523 L294,527 L254,533 L181,538 L144,537 L120,534 L110,531 L98,524 L88,514 L81,501 L77,484 L77,457 L79,447 L74,454 L64,475 L58,497 L56,516 L59,543 L62,552 L72,569 L86,581 L96,586 L114,591 L146,595 L203,595 L240,591 L281,582 L309,570 L332,554 L352,534 L370,509 L384,481 L395,447 L398,430 L400,398 L401,253 L404,218 L406,208 L411,196 L422,184 L441,171 L467,159 L545,130 L567,119 L589,105 L611,85 L625,66 L635,45 Z"/>
+            </svg>
+          </div>
+        `
+      }
+    ];
+
+    const WORDS_DB = [
+      // 1. БАЗОВЫЙ ИСЛАМ (100 слов)
+      { word: 'ШАХАДА', deck: 'basic', hint: 'Свидетельство единобожия и пророческой миссии Мухаммада (мир ему).', taboo: ['вера', 'столп', 'свидетельство'] },
+      { word: 'НАМАЗ', deck: 'basic', hint: 'Пятикратная обязательная молитва мусульманина.', taboo: ['молитва', 'поклон', 'пять'] },
+      { word: 'ОРАЗА', deck: 'basic', hint: 'Пост в священный месяц Рамадан от рассвета до заката.', taboo: ['пост', 'еда', 'Рамадан'] },
+      { word: 'ЗЕКЯТ', deck: 'basic', hint: 'Обязательная ежегодная милостыня в пользу нуждающихся (2,5% от накоплений).', taboo: ['налог', 'деньги', 'бедные'] },
+      { word: 'ХАДЖ', deck: 'basic', hint: 'Паломничество в Мекку к Каабе хотя бы раз в жизни при наличии возможности.', taboo: ['Мекка', 'паломничество', 'Кааба'] },
+      { word: 'ТАХАРАТ', deck: 'basic', hint: 'Малое ритуальное омовение перед совершением намаза.', taboo: ['вода', 'мытьё', 'чистота'] },
+      { word: 'ГЪУСУЛЬ', deck: 'basic', hint: 'Полное ритуальное омовение всего тела.', taboo: ['купание', 'душ', 'очищение'] },
+      { word: 'ТЕЯММУМ', deck: 'basic', hint: 'Очищение чистой землёй или песком при отсутствии воды.', taboo: ['песок', 'пыль', 'вода'] },
+      { word: 'КЪЫБЛА', deck: 'basic', hint: 'Направление в сторону Каабы в Мекке, куда обращаются при молитве.', taboo: ['сторона', 'Мекка', 'компас'] },
+      { word: 'ЭЗАН', deck: 'basic', hint: 'Призыв на обязательную молитву, который читает муэдзин.', taboo: ['призыв', 'минарет', 'голос'] },
+      { word: 'ИКЪАМЕТ', deck: 'basic', hint: 'Второй призыв непосредственно перед началом коллективного намаза.', taboo: ['начало', 'молитва', 'вставать'] },
+      { word: 'СУХУР', deck: 'basic', hint: 'Предрассветный приём пищи во время поста перед утренним намазом.', taboo: ['утро', 'еда', 'рассвет'] },
+      { word: 'ИФТАР', deck: 'basic', hint: 'Вечернее разговение после захода солнца в пост.', taboo: ['вечер', 'ужин', 'финик'] },
+      { word: 'ТЕРАВИХ', deck: 'basic', hint: 'Особый ночной намаз, совершаемый в месяц Рамадан после иша-намаза.', taboo: ['Рамадан', 'ночь', 'ракаат'] },
+      { word: 'ЛЯЙЛЯТУЛЬ-КАДР', deck: 'basic', hint: 'Ночь Могущества и Предопределения в последние десять ночей Рамадана.', taboo: ['ночь', 'тысяча', 'Коран'] },
+      { word: 'ОРАЗА-БАЙРАМ', deck: 'basic', hint: 'Праздник разговения по окончании поста в месяц Рамадан (Ид аль-Фитр).', taboo: ['праздник', 'пост', 'сладости'] },
+      { word: 'КЪУРБАН-БАЙРАМ', deck: 'basic', hint: 'Праздник жертвоприношения в месяц Зуль-хиджа (Ид аль-Адха).', taboo: ['баран', 'жертва', 'праздник'] },
+      { word: 'САДАКЪА', deck: 'basic', hint: 'Добровольная милостыня, благие дела и помощь ради довольства Аллаха.', taboo: ['помощь', 'деньги', 'милостыня'] },
+      { word: 'ДУА', deck: 'basic', hint: 'Личная мольба и обращение к Всевышнему.', taboo: ['просьба', 'ладони', 'Аллах'] },
+      { word: 'ЗИКР', deck: 'basic', hint: 'Поминание Всевышнего словами восхваления («Субханаллах», «Альхамдулиллях» и др.).', taboo: ['тасбих', 'чётки', 'поминание'] },
+      { word: 'СУРА', deck: 'basic', hint: 'Глава Священного Корана (всего их 114).', taboo: ['Коран', 'глава', 'аят'] },
+      { word: 'АЯТ', deck: 'basic', hint: 'Наименьший структурный отрывок (стих) суры Корана.', taboo: ['строка', 'Коран', 'сура'] },
+      { word: 'ХАДИС', deck: 'basic', hint: 'Предание о словах, действиях или одобрении Пророка Мухаммада (мир ему).', taboo: ['Пророк', 'рассказ', 'Сунна'] },
+      { word: 'СУННА', deck: 'basic', hint: 'Жизненный путь, поступки и наставления Пророка Мухаммада (мир ему).', taboo: ['Пророк', 'пример', 'путь'] },
+      { word: 'ФАРЗ', deck: 'basic', hint: 'Строго обязательное предписание в исламе.', taboo: ['обязанность', 'долг', 'приказ'] },
+      { word: 'ВАДЖИБ', deck: 'basic', hint: 'Необходимое предписание в ханафитском мазхабе (близкое к фарду).', taboo: ['обязанность', 'ханафит', 'витр'] },
+      { word: 'ЭЛЯЛ', deck: 'basic', hint: 'Всё дозволенное и разрешённое в исламе.', taboo: ['можно', 'еда', 'мясо'] },
+      { word: 'ХАРАМ', deck: 'basic', hint: 'Строго запрещённое в исламе.', taboo: ['запрет', 'грех', 'нельзя'] },
+      { word: 'ТЕВЕККЮЛЬ', deck: 'basic', hint: 'Полное упование на Аллаха после приложения всех усилий.', taboo: ['надежда', 'вера', 'доверие'] },
+      { word: 'САБЫР', deck: 'basic', hint: 'Терпение, стойкость и выдержка в испытаниях.', taboo: ['терпение', 'ждать', 'испытание'] },
+      { word: 'ШУКУР', deck: 'basic', hint: 'Благодарность Всевышнему за все блага.', taboo: ['спасибо', 'благодарность', 'милость'] },
+      { word: 'ИХСАН', deck: 'basic', hint: 'Искренность и совершенство в поклонении так, будто видишь Аллаха.', taboo: ['искренность', 'добро', 'видеть'] },
+      { word: 'НИЕТ', deck: 'basic', hint: 'Внутреннее осознанное намерение перед совершением поступка или поклонения.', taboo: ['мысль', 'сердце', 'цель'] },
+      { word: 'МИСВАКЪ', deck: 'basic', hint: 'Палочка из дерева арак для очищения зубов по Сунне.', taboo: ['зубы', 'щётка', 'дерево'] },
+      { word: 'САЛЯВАТ', deck: 'basic', hint: 'Молитва с просьбой о благословении и мире для Пророка Мухаммада (мир ему).', taboo: ['Пророк', 'мир', 'благословение'] },
+      { word: 'ИМАН', deck: 'basic', hint: 'Вера в сердце, подтверждённая языком и делами (6 столпов веры).', taboo: ['вера', 'сердце', 'столпы'] },
+      { word: 'ТАУХИД', deck: 'basic', hint: 'Единобожие, основа ислама: признание единственности Аллаха.', taboo: ['Аллах', 'один', 'вера'] },
+      { word: 'ШИРК', deck: 'basic', hint: 'Придание Аллаху сотоварищей, величайший грех в исламе.', taboo: ['грех', 'идол', 'поклонение'] },
+      { word: 'КЪАДЕР', deck: 'basic', hint: 'Божественное предопределение всего сущего, шестой столп имана.', taboo: ['судьба', 'предопределение', 'столп'] },
+      { word: 'МЕЛЯИКЕ', deck: 'basic', hint: 'Ангелы, сотворённые из света и беспрекословно выполняющие повеления Аллаха.', taboo: ['ангелы', 'свет', 'крылья'] },
+      { word: 'ДЖЕННЕТ', deck: 'basic', hint: 'Рай, вечная обитель блаженства, уготованная для верующих.', taboo: ['рай', 'награда', 'вечность'] },
+      { word: 'ДЖЕХЕННЕМ', deck: 'basic', hint: 'Ад, место наказания для неверующих и грешников в Вечной жизни.', taboo: ['ад', 'огонь', 'наказание'] },
+      { word: 'КЪЫЯМЕТ', deck: 'basic', hint: 'Судный день, когда всё человечество воскреснет и предстанет перед Всевышним.', taboo: ['суд', 'воскрешение', 'конец'] },
+      { word: 'МИЗАН', deck: 'basic', hint: 'Весы в Судный день, на которых будут взвешены благие и дурные дела человека.', taboo: ['весы', 'дела', 'Судный день'] },
+      { word: 'СЫРАТ', deck: 'basic', hint: 'Мост над Джехеннемом, по которому все люди пройдут в Судный день.', taboo: ['мост', 'путь', 'тонкий'] },
+      { word: 'БЕРЗАХ', deck: 'basic', hint: 'Промежуточный мир души от момента смерти до наступления Судного дня.', taboo: ['могила', 'душа', 'смерть'] },
+      { word: 'ТЕВБЕ', deck: 'basic', hint: 'Искреннее покаяние перед Всевышним и оставление греха.', taboo: ['покаяние', 'грех', 'прощение'] },
+      { word: 'ИСТИГЪФАР', deck: 'basic', hint: 'Просьба о прощении грехов словами «Астагъфируллах».', taboo: ['прощение', 'грехи', 'мольба'] },
+      { word: 'ТАКЪВА', deck: 'basic', hint: 'Богобоязненность, осознание присутствия Аллаха и защита от грехов.', taboo: ['страх', 'сердце', 'грех'] },
+      { word: 'РИЗКЪ', deck: 'basic', hint: 'Удел и пропитание, дарованное Всевышним каждому творению.', taboo: ['еда', 'деньги', 'богатство'] },
+      { word: 'ШЕФААТ', deck: 'basic', hint: 'Заступничество Пророка Мухаммада (мир ему) за верующих в Судный день.', taboo: ['заступничество', 'Пророк', 'Судный день'] },
+      { word: 'МУНАФИКЪ', deck: 'basic', hint: 'Лицемер, который внешне показывает веру, а в сердце скрывает неверие.', taboo: ['лицемер', 'обман', 'вера'] },
+      { word: 'АУРЕТ', deck: 'basic', hint: 'Части тела человека, которые обязательно должны быть прикрыты одеждой.', taboo: ['одежда', 'тело', 'закрывать'] },
+      { word: 'ХИДЖАБ', deck: 'basic', hint: 'Предписанное в исламе скромное покрывало и одежда мусульманки.', taboo: ['платок', 'женщина', 'голова'] },
+      { word: 'МЕКРУХ', deck: 'basic', hint: 'Нежелательное, порицаемое действие в исламе (особенно в ханафитском фикхе).', taboo: ['нельзя', 'плохо', 'запрет'] },
+      { word: 'МУСТЕХАБ', deck: 'basic', hint: 'Одобряемое и желательное действие, за которое человек получает награду.', taboo: ['желательно', 'награда', 'хорошо'] },
+      { word: 'МУБАХ', deck: 'basic', hint: 'Нейтральное, дозволенное действие, за которое нет ни награды, ни греха.', taboo: ['можно', 'разрешено', 'нейтрально'] },
+      { word: 'САБАХ НАМАЗЫ', deck: 'basic', hint: 'Утренний обязательный намаз из двух ракяатов фарза и двух сунны (Фаджр).', taboo: ['утро', 'рассвет', 'два'] },
+      { word: 'ОЙЛЕ НАМАЗЫ', deck: 'basic', hint: 'Полуденный обязательный намаз после прохождения солнцем зенита (Зухр).', taboo: ['день', 'полдень', 'четыре'] },
+      { word: 'ИКИНДИ НАМАЗЫ', deck: 'basic', hint: 'Послеполуденный обязательный намаз во второй половине дня (Аср).', taboo: ['день', 'вечер', 'четыре'] },
+      { word: 'АКЪШАМ НАМАЗЫ', deck: 'basic', hint: 'Вечерний обязательный намаз сразу после захода солнца (Магриб).', taboo: ['закат', 'вечер', 'три'] },
+      { word: 'ЯТСЫ НАМАЗЫ', deck: 'basic', hint: 'Ночной обязательный намаз перед намазом витр (Иша).', taboo: ['ночь', 'спать', 'четыре'] },
+      { word: 'ВИТР НАМАЗЫ', deck: 'basic', hint: 'Нечётный ночной намаз из трёх ракяатов (ваджиб в ханафитском мазхабе).', taboo: ['три', 'ночь', 'ваджиб'] },
+      { word: 'КЪАЗА НАМАЗ', deck: 'basic', hint: 'Восполнение пропущенного обязательного намаза.', taboo: ['долг', 'пропуск', 'восполнить'] },
+      { word: 'ДЖЕНАЗЕ НАМАЗЫ', deck: 'basic', hint: 'Заупокойная коллективная молитва без поясных и земных поклонов.', taboo: ['похороны', 'умерший', 'молитва'] },
+      { word: 'РАКЯАТ', deck: 'basic', hint: 'Один полный цикл чтений и поклонов в намазе.', taboo: ['круг', 'намаз', 'поклон'] },
+      { word: 'ТЕКБИР', deck: 'basic', hint: 'Возвеличивание Всевышнего словами «Аллаху Акбар».', taboo: ['Аллах', 'великий', 'руки'] },
+      { word: 'КЪЫЯМ', deck: 'basic', hint: 'Стояние прямо во время чтения Корана в намазе.', taboo: ['стоять', 'намаз', 'прямо'] },
+      { word: 'РУКЪУ', deck: 'basic', hint: 'Поясной поклон в намазе с ладонями на коленях.', taboo: ['поклон', 'спина', 'колени'] },
+      { word: 'СЕДЖДЕ', deck: 'basic', hint: 'Земной поклон в намазе, когда лоб, нос, ладони, колени и стопы касаются пола.', taboo: ['пол', 'лоб', 'поклон'] },
+      { word: 'ТЕШЕХХУД', deck: 'basic', hint: 'Сидение в намазе с чтением приветствия «Ат-Тахийят» и поднятием указательного пальца.', taboo: ['сидеть', 'палец', 'ат-тахийят'] },
+      { word: 'КЪУНУТ', deck: 'basic', hint: 'Особая молитва-дуа, читаемая стоя в третьем ракяате намаза витр.', taboo: ['витр', 'дуа', 'третий'] },
+      { word: 'СЕХВ СЕДЖДЕСИ', deck: 'basic', hint: 'Два дополнительных земных поклона в конце намаза для исправления ошибки.', taboo: ['ошибка', 'забыть', 'поклон'] },
+      { word: 'МЕСХ', deck: 'basic', hint: 'Протирание влажными руками кожаных носков (хуфф) или повязки при омовении.', taboo: ['носки', 'вода', 'протирать'] },
+      { word: 'НЕДЖАСЕТ', deck: 'basic', hint: 'Ритуальная нечистота, которую необходимо удалить перед молитвой.', taboo: ['грязь', 'чистота', 'омовение'] },
+      { word: 'ТЕСБИХ', deck: 'basic', hint: 'Чётки или многократное произнесение слов восхваления Аллаха («Субханаллах»).', taboo: ['чётки', 'бусины', 'тридцать три'] },
+      { word: 'ФИТР САДАКЪАСЫ', deck: 'basic', hint: 'Обязательная милостыня разговения, выплачиваемая до праздничного намаза Ораза-байрам.', taboo: ['Рамадан', 'праздник', 'милостыня'] },
+      { word: 'НИСАБ', deck: 'basic', hint: 'Минимальный порог имущества, с которого становится обязательной выплата зекята.', taboo: ['зекят', 'золото', 'минимум'] },
+      { word: 'КЕФФАРЕТ', deck: 'basic', hint: 'Искупление за намеренное нарушение поста или невыполненную клятву.', taboo: ['штраф', 'пост', 'искупление'] },
+      { word: 'ИТИКАФ', deck: 'basic', hint: 'Уединение в мечети ради поклонения, особенно в последние десять дней Рамадана.', taboo: ['мечеть', 'Рамадан', 'уединение'] },
+      { word: 'УМРЕ', deck: 'basic', hint: 'Малое паломничество в Мекку, которое можно совершить в любое время года.', taboo: ['Мекка', 'хадж', 'Кааба'] },
+      { word: 'ИХРАМ', deck: 'basic', hint: 'Особое состояние святости паломника и белое одеяние из двух кусков ткани.', taboo: ['белый', 'ткань', 'хадж'] },
+      { word: 'ТАВАФ', deck: 'basic', hint: 'Семикратный обход вокруг Священной Каабы против часовой стрелки.', taboo: ['круг', 'Кааба', 'семь'] },
+      { word: 'САЪЙ', deck: 'basic', hint: 'Семикратный ход между холмами Сафа и Марва во время хаджа или умре.', taboo: ['холмы', 'Сафа', 'Марва'] },
+      { word: 'ЗЕМЗЕМ', deck: 'basic', hint: 'Священный источник воды в Заповедной мечети Мекки рядом с Каабой.', taboo: ['вода', 'колодец', 'Мекка'] },
+      { word: 'АРАФАТ', deck: 'basic', hint: 'Долина близ Мекки, стояние на которой является главным столпом хаджа.', taboo: ['гора', 'хадж', 'стояние'] },
+      { word: 'ТЕДЖВИД', deck: 'basic', hint: 'Наука и правила правильного, красивого чтения Священного Корана.', taboo: ['чтение', 'Коран', 'правила'] },
+      { word: 'ДЖУЗ', deck: 'basic', hint: 'Одна тридцатая часть Священного Корана (удобная для прочтения за месяц).', taboo: ['часть', 'тридцать', 'Коран'] },
+      { word: 'МУСХАФ', deck: 'basic', hint: 'Печатный или рукописный свиток (книга) текста Священного Корана.', taboo: ['книга', 'Коран', 'страницы'] },
+      { word: 'ХАФИЗ', deck: 'basic', hint: 'Человек, выучивший весь Священный Коран наизусть.', taboo: ['наизусть', 'память', 'Коран'] },
+      { word: 'СУРА АЛЬ-ФАТИХА', deck: 'basic', hint: 'Первая, «Открывающая» сура Корана, читаемая в каждом ракяате намаза.', taboo: ['первая', 'намаз', 'семь'] },
+      { word: 'АЯТ АЛЬ-КУРСИ', deck: 'basic', hint: 'Величайший 255-й аят суры «аль-Бакара» («Аят Трона»).', taboo: ['трон', 'защита', 'Бакара'] },
+      { word: 'СУРА АЛЬ-ИХЛЯС', deck: 'basic', hint: '112-я сура Корана об искреннем единобожии, приравниваемая к трети Корана.', taboo: ['треть', 'Аллах', 'един'] },
+      { word: 'СУРА ЯСИН', deck: 'basic', hint: '36-я сура Корана, которую называют «сердцем Корана».', taboo: ['сердце', 'тридцать шесть', 'Коран'] },
+      { word: 'СУРА АЛЬ-КЕХФ', deck: 'basic', hint: '18-я сура Корана («Пещера»), которую по Сунне читают каждую пятницу.', taboo: ['пятница', 'пещера', 'свет'] },
+      { word: 'ВАХЙ', deck: 'basic', hint: 'Божественное откровение, ниспосылаемое Всевышним пророкам.', taboo: ['откровение', 'Джибриль', 'пророк'] },
+      { word: 'АМИН', deck: 'basic', hint: 'Слово в конце дуа и суры аль-Фатиха, означающее «О Аллах, прими и ответь!».', taboo: ['конец', 'дуа', 'Фатиха'] },
+      { word: 'АЛЬХАМДУЛИЛЛЯХ', deck: 'basic', hint: 'Слова восхваления и благодарности: «Вся хвала принадлежит Аллаху».', taboo: ['хвала', 'спасибо', 'Аллах'] },
+      { word: 'СУБХАНАЛЛАХ', deck: 'basic', hint: 'Слова прославления: «Пречист Аллах от всяких недостатков».', taboo: ['пречист', 'зикр', 'удивление'] },
+      { word: 'ИНШААЛЛАХ', deck: 'basic', hint: '«Если пожелает Аллах» — слова, которые мусульманин говорит о планах на будущее.', taboo: ['будущее', 'желание', 'завтра'] },
+
+      // 2. ИСТОРИЯ И СИРА (100 слов)
+      { word: 'СИРА', deck: 'history', hint: 'Жизнеописание Пророка Мухаммада (мир ему).', taboo: ['биография', 'жизнь', 'Пророк'] },
+      { word: 'ХИДЖРА', deck: 'history', hint: 'Переселение Пророка (мир ему) и мусульман из Мекки в Медину.', taboo: ['переселение', 'Мекка', 'Медина'] },
+      { word: 'КААБА', deck: 'history', hint: 'Главная святыня ислама в центре Заповедной мечети в Мекке.', taboo: ['куб', 'Мекка', 'чёрный'] },
+      { word: 'ПЕЩЕРА ХИРА', deck: 'history', hint: 'Место близ Мекки, где Пророку (мир ему) были ниспосланы первые аяты Корана.', taboo: ['гора', 'откровение', 'Джибриль'] },
+      { word: 'МЕЧЕТЬ АЛЬ-АКСА', deck: 'history', hint: 'Первая къыбла мусульман и третья святыня ислама в Иерусалиме.', taboo: ['Иерусалим', 'купол', 'святыня'] },
+      { word: 'ИСРА И МИРАДЖ', deck: 'history', hint: 'Ночное перенесение Пророка (мир ему) в Иерусалим и вознесение на небеса.', taboo: ['ночь', 'небеса', 'намаз'] },
+      { word: 'АБУ БАКР АС-СИДДИК', deck: 'history', hint: 'Первый праведный халиф и ближайший сподвижник Пророка (мир ему).', taboo: ['халиф', 'первый', 'друг'] },
+      { word: 'УМАР ИБН АЛЬ-ХАТТАБ', deck: 'history', hint: 'Второй праведный халиф, прозванный аль-Фарук (различающий истину и ложь).', taboo: ['халиф', 'второй', 'справедливость'] },
+      { word: 'УСМАН ИБН АФФАН', deck: 'history', hint: 'Третий праведный халиф, при котором был окончательно собран список Корана.', taboo: ['халиф', 'третий', 'мусхаф'] },
+      { word: 'АЛИ ИБН АБУ ТАЛИБ', deck: 'history', hint: 'Четвёртый праведный халиф, двоюродный брат и зять Пророка (мир ему).', taboo: ['халиф', 'четвёртый', 'Фатима'] },
+      { word: 'ХАДИДЖА БИНТ ХУВАЙЛИД', deck: 'history', hint: 'Первая супруга Пророка (мир ему) и первый человек, принявший ислам.', taboo: ['жена', 'первая', 'Мекка'] },
+      { word: 'БИЛЯЛЬ ИБН РАБАХ', deck: 'history', hint: 'Сподвижник Пророка (мир ему) и первый муэдзин в истории ислама.', taboo: ['азан', 'муэдзин', 'голос'] },
+      { word: 'САЛЬМАН АЛЬ-ФАРИСИ', deck: 'history', hint: 'Сподвижник, предложивший вырыть ров для защиты Медины.', taboo: ['ров', 'перс', 'битва'] },
+      { word: 'ХАЛИД ИБН АЛЬ-ВАЛИД', deck: 'history', hint: 'Великий полководец, прозванный «Мечом Аллаха».', taboo: ['меч', 'полководец', 'армия'] },
+      { word: 'АНСАРЫ', deck: 'history', hint: 'Коренные жители Медины, принявшие и поддержавшие переселенцев из Мекки.', taboo: ['Медина', 'помощники', 'мухаджиры'] },
+      { word: 'МУХАДЖИРЫ', deck: 'history', hint: 'Мусульмане, переселившиеся из Мекки в Медину ради сохранения веры.', taboo: ['Мекка', 'переселение', 'ансары'] },
+      { word: 'ИМАМ АБУ ХАНИФА', deck: 'history', hint: 'Великий исламский учёный, основатель ханафитского мазхаба.', taboo: ['мазхаб', 'Нуман', 'право'] },
+      { word: 'ИМАМ АЛЬ-МАТУРИДИ', deck: 'history', hint: 'Выдающийся богослов из Самарканда, систематизатор суннитской акъиды.', taboo: ['акъида', 'вероубеждение', 'Самарканд'] },
+      { word: 'ИМАМ АЛЬ-БУХАРИ', deck: 'history', hint: 'Великий мухаддис, составитель самого достоверного сборника хадисов.', taboo: ['сахих', 'хадис', 'сборник'] },
+      { word: 'ИМАМ АЛЬ-ГАЗАЛИ', deck: 'history', hint: 'Крупный исламский мыслитель и богослов, автор «Воскрешения наук о вере».', taboo: ['книга', 'учёный', 'богослов'] },
+      { word: 'ПРОРОК ИБРАХИМ', deck: 'history', hint: 'Праотец пророков (мир ему), построивший вместе с сыном Исмаилом Каабу.', taboo: ['Кааба', 'огонь', 'Исмаил'] },
+      { word: 'ПРОРОК МУСА', deck: 'history', hint: 'Пророк (мир ему), которому была ниспослана Тора.', taboo: ['посох', 'море', 'фараон'] },
+      { word: 'ПРОРОК ИСА', deck: 'history', hint: 'Пророк (мир ему), рождённый чудесным образом от Марьям.', taboo: ['Марьям', 'Инджиль', 'чудо'] },
+      { word: 'ПРОРОК ЮСУФ', deck: 'history', hint: 'Пророк (мир ему), чья история в Коране названа «самым прекрасным повествованием».', taboo: ['колодец', 'сны', 'Египет'] },
+      { word: 'ПРОРОК НУХ', deck: 'history', hint: 'Пророк (мир ему), построивший ковчег перед Великим потопом.', taboo: ['корабль', 'потоп', 'вода'] },
+      { word: 'ПРОРОК СУЛЕЙМАН', deck: 'history', hint: 'Пророк и царь (мир ему), понимавший язык птиц и животных.', taboo: ['царь', 'джинны', 'птицы'] },
+      { word: 'МАЗХАБ', deck: 'history', hint: 'Богословско-правовая школа в исламе.', taboo: ['школа', 'фикх', 'четыре'] },
+      { word: 'АКЪИДА', deck: 'history', hint: 'Исламское вероубеждение, основа основ религии.', taboo: ['вера', 'убеждение', 'сердце'] },
+      { word: 'ФИКХ', deck: 'history', hint: 'Исламское право и практические нормы шариата.', taboo: ['закон', 'правила', 'право'] },
+      { word: 'ТАФСИР', deck: 'history', hint: 'Толкование и разъяснение смыслов Священного Корана.', taboo: ['перевод', 'смысл', 'Коран'] },
+      { word: 'ПЕЙГЪАМБЕР', deck: 'history', hint: 'Посланник и Пророк Всевышнего (в крымскотатарской и исламской традиции).', taboo: ['пророк', 'посланник', 'Мухаммад'] },
+      { word: 'САХАБА', deck: 'history', hint: 'Сподвижники Пророка Мухаммада (мир ему), видевшие его при жизни и уверовавшие.', taboo: ['сподвижник', 'друг', 'Пророк'] },
+      { word: 'ТАБИИНЫ', deck: 'history', hint: 'Поколение мусульман, учившееся у сподвижников, но не видевшее самого Пророка (мир ему).', taboo: ['ученики', 'поколение', 'сахабы'] },
+      { word: 'АХЛЬ АЛЬ-БЕЙТ', deck: 'history', hint: 'Благородная семья и домочадцы Пророка Мухаммада (мир ему).', taboo: ['семья', 'дом', 'Пророк'] },
+      { word: 'ПРОРОК АДАМ', deck: 'history', hint: 'Первый человек и первый пророк (мир ему), сотворённый Всевышним из глины.', taboo: ['первый', 'Хавва', 'человек'] },
+      { word: 'ПРОРОК ИСМАИЛ', deck: 'history', hint: 'Старший сын Пророка Ибрахима (мир ему), помогавший строить Каабу.', taboo: ['сын', 'жертва', 'Кааба'] },
+      { word: 'ПРОРОК ИСХАК', deck: 'history', hint: 'Младший сын Пророка Ибрахима (мир ему) и отец Пророка Якуба.', taboo: ['сын', 'Ибрахим', 'Якуб'] },
+      { word: 'ПРОРОК ЯКУБ', deck: 'history', hint: 'Отец двенадцати сыновей, включая Пророка Юсуфа (мир ему).', taboo: ['отец', 'Юсуф', 'Исраиль'] },
+      { word: 'ПРОРОК АЙЮБ', deck: 'history', hint: 'Пророк (мир ему), ставший величайшим символом терпения в тяжёлых испытаниях.', taboo: ['терпение', 'болезнь', 'сабыр'] },
+      { word: 'ПРОРОК ЮНУС', deck: 'history', hint: 'Пророк (мир ему), воззвавший к Аллаху из чрева огромной рыбы.', taboo: ['кит', 'рыба', 'море'] },
+      { word: 'ПРОРОК ДАВУД', deck: 'history', hint: 'Пророк и царь (мир ему), которому был ниспослан Забур и подчинялось железо.', taboo: ['царь', 'Забур', 'Голиаф'] },
+      { word: 'ПРОРОК ЗАКАРИЯ', deck: 'history', hint: 'Пророк (мир ему), воспитатель Марьям и отец Пророка Яхьи.', taboo: ['Марьям', 'Яхья', 'молитва'] },
+      { word: 'ПРОРОК ЯХЬЯ', deck: 'history', hint: 'Сын Пророка Закарии (мир ему), получивший мудрость ещё в юности.', taboo: ['Закария', 'сын', 'пророк'] },
+      { word: 'ПРОРОК ХУД', deck: 'history', hint: 'Пророк (мир ему), посланный к древнему народу адитов.', taboo: ['ветер', 'адиты', 'народ'] },
+      { word: 'ПРОРОК САЛИХ', deck: 'history', hint: 'Пророк (мир ему), знамением которого стала чудесная верблюдица из скалы.', taboo: ['верблюдица', 'самудяне', 'скала'] },
+      { word: 'ПРОРОК ШУАЙБ', deck: 'history', hint: 'Пророк (мир ему), призывавший жителей Мадьяна к честности в торговле и весах.', taboo: ['весы', 'торговля', 'Мадьян'] },
+      { word: 'ПРОРОК ЛУТ', deck: 'history', hint: 'Пророк (мир ему), племянник Пророка Ибрахима, предостерегавший свой народ.', taboo: ['Ибрахим', 'город', 'наказание'] },
+      { word: 'ПРОРОК ИДРИС', deck: 'history', hint: 'Один из ранних пророков (мир ему), первым писавший пером и шивший одежду.', taboo: ['перо', 'книги', 'небеса'] },
+      { word: 'МАРЬЯМ', deck: 'history', hint: 'Праведная мать Пророка Исы (мир ему), единственная женщина, названная по имени в Коране.', taboo: ['Иса', 'мать', 'женщина'] },
+      { word: 'АСИЕ', deck: 'history', hint: 'Праведная супруга фараона, уверовавшая в Аллаха и воспитавшая Пророка Мусу.', taboo: ['фараон', 'жена', 'Муса'] },
+      { word: 'ЛУКЪМАН ХАКИМ', deck: 'history', hint: 'Мудрец, чьи наставления сыну увековечены в одноимённой суре Корана.', taboo: ['мудрость', 'сын', 'советы'] },
+      { word: 'ЗУЛЬ-КАРНАЙН', deck: 'history', hint: 'Праведный правитель из суры «аль-Кехф», воздвигший стену от Яджуджа и Маджуджа.', taboo: ['стена', 'рога', 'царь'] },
+      { word: 'АИШЕ БИНТ ЭБУ БЕКИР', deck: 'history', hint: 'Мать правоверных, супруга Пророка (мир ему), передавшая тысячи хадисов.', taboo: ['жена', 'Абу Бакр', 'хадисы'] },
+      { word: 'ФАТИМЕ АЗ-ЗАХРА', deck: 'history', hint: 'Любимая дочь Пророка Мухаммада (мир ему), супруга Али и мать Хасана и Хусейна.', taboo: ['дочь', 'Али', 'Пророк'] },
+      { word: 'ХАСАН И ХУСЕЙН', deck: 'history', hint: 'Любимые внуки Пророка Мухаммада (мир ему), сыновья Али и Фатимы.', taboo: ['внуки', 'Али', 'Фатима'] },
+      { word: 'ХАМЗА ИБН АБД АЛЬ-МУТТАЛИБ', deck: 'history', hint: 'Дядя Пророка (мир ему), прозванный «Львом Аллаха».', taboo: ['дядя', 'лев', 'Ухуд'] },
+      { word: 'АББАС ИБН АБД АЛЬ-МУТТАЛИБ', deck: 'history', hint: 'Дядя Пророка (мир ему), поддержавший его при клятве в Акабе.', taboo: ['дядя', 'Акаба', 'Мекка'] },
+      { word: 'АБДУЛЛАХ ИБН АББАС', deck: 'history', hint: 'Двоюродный брат Пророка (мир ему), выдающийся знаток толкования Корана.', taboo: ['тафсир', 'знания', 'брат'] },
+      { word: 'АБДУЛЛАХ ИБН МАСУД', deck: 'history', hint: 'Сподвижник, первым прочитавший Коран вслух у Каабы и великий факих Куфы.', taboo: ['Коран', 'Куфа', 'сподвижник'] },
+      { word: 'АБДУЛЛАХ ИБН УМАР', deck: 'history', hint: 'Сын халифа Умара, известный своим строгим следованием Сунне.', taboo: ['Умар', 'сын', 'Сунна'] },
+      { word: 'АБУ ХУРАЙРА', deck: 'history', hint: 'Сподвижник, передавший наибольшее количество хадисов Пророка (мир ему).', taboo: ['хадисы', 'кошка', 'память'] },
+      { word: 'АНАС ИБН МАЛИК', deck: 'history', hint: 'Сподвижник, десять лет прислуживавший Пророку Мухаммаду (мир ему) в Медине.', taboo: ['слуга', 'десять', 'Медина'] },
+      { word: 'ЗЕЙД ИБН САБИТ', deck: 'history', hint: 'Главный писец откровений и руководитель комиссии по сбору Корана.', taboo: ['писец', 'Коран', 'сбор'] },
+      { word: 'МУАЗ ИБН ДЖАБАЛЬ', deck: 'history', hint: 'Сподвижник, которого Пророк (мир ему) отправил судьёй и учителем в Йемен.', taboo: ['Йемен', 'судья', 'знания'] },
+      { word: 'АБУ УБАЙДА ИБН АЛЬ-ДЖАРРАХ', deck: 'history', hint: 'Сподвижник, названный Пророком (мир ему) «Доверенным этой уммы».', taboo: ['доверенный', 'Шам', 'полководец'] },
+      { word: 'СААД ИБН АБУ ВАККАС', deck: 'history', hint: 'Один из десяти обрадованных Раем, первым пустивший стрелу на пути Аллаха.', taboo: ['стрела', 'Кадисия', 'рай'] },
+      { word: 'ТАЛЬХА ИБН УБАЙДУЛЛАХ', deck: 'history', hint: 'Сподвижник, закрывший собой Пророка (мир ему) в битве при Ухуде.', taboo: ['Ухуд', 'щит', 'рай'] },
+      { word: 'АЗ-ЗУБАЙР ИБН АЛЬ-АВВАМ', deck: 'history', hint: 'Двоюродный брат и апостол (хавари) Пророка Мухаммада (мир ему).', taboo: ['апостол', 'рай', 'меч'] },
+      { word: 'АБДУРРАХМАН ИБН АУФ', deck: 'history', hint: 'Щедрый сподвижник и успешный торговец, обрадованный Раем.', taboo: ['торговля', 'богатство', 'рай'] },
+      { word: 'АМР ИБН АЛЬ-АС', deck: 'history', hint: 'Сподвижник, полководец и первый мусульманский наместник Египта.', taboo: ['Египет', 'полководец', 'дипломат'] },
+      { word: 'МУСАБ ИБН УМАЙР', deck: 'history', hint: 'Первый посол ислама, направленный Пророком (мир ему) обучать жителей Медины.', taboo: ['посол', 'Медина', 'юноша'] },
+      { word: 'ДЖАФАР ИБН АБУ ТАЛИБ', deck: 'history', hint: 'Брат Али, возглавивший переселение мусульман в Эфиопию и говоривший с негусом.', taboo: ['Эфиопия', 'Али', 'крылья'] },
+      { word: 'УММ САЛЯМА', deck: 'history', hint: 'Мать правоверных, мудрая супруга Пророка (мир ему), давшая совет при Худайбии.', taboo: ['жена', 'Худайбия', 'совет'] },
+      { word: 'СУМАЙЯ БИНТ ХАЙЯТ', deck: 'history', hint: 'Первая мученица (шахида) в истории ислама, мать Аммара ибн Ясира.', taboo: ['первая', 'Мекка', 'терпение'] },
+      { word: 'БИТВА ПРИ БАДРЕ', deck: 'history', hint: 'Первое решающее сражение мусульман в Рамадан 2-го года хиджры.', taboo: ['колодцы', 'Рамадан', 'триста'] },
+      { word: 'БИТВА ПРИ УХУДЕ', deck: 'history', hint: 'Сражение у горы близ Медины, где лучники оставили свои позиции.', taboo: ['гора', 'лучники', 'Хамза'] },
+      { word: 'БИТВА У РВА (ХАНДАК)', deck: 'history', hint: 'Осада Медины союзными племенами, остановленная вырытым рвом.', taboo: ['ров', 'Сальман', 'осада'] },
+      { word: 'ХУДАЙБИЙСКИЙ МИР', deck: 'history', hint: 'Перемирие между мусульманами Медины и курайшитами Мекки, названное в Коране «Явной победой».', taboo: ['договор', 'мир', 'Мекка'] },
+      { word: 'ОТКРЫТИЕ МЕККИ (ФАТХ)', deck: 'history', hint: 'Бескровное возвращение Пророка (мир ему) и 10 тысяч мусульман в Мекку.', taboo: ['Мекка', 'победа', 'идолы'] },
+      { word: 'ПРОЩАЛЬНЫЙ ХАДЖ', deck: 'history', hint: 'Единственный хадж Пророка Мухаммада (мир ему) с великой проповедью на Арафате.', taboo: ['проповедь', 'Арафат', 'последний'] },
+      { word: 'МЕЧЕТЬ АЛЬ-ХАРАМ', deck: 'history', hint: 'Главная Заповедная мечеть в Мекке, внутри которой находится Кааба.', taboo: ['Мекка', 'Кааба', 'главная'] },
+      { word: 'МЕЧЕТЬ ПРОРОКА (АН-НАБАВИ)', deck: 'history', hint: 'Вторая святыня ислама в Медине, построенная Пророком (мир ему) и сподвижниками.', taboo: ['Медина', 'зелёный', 'купол'] },
+      { word: 'МЕЧЕТЬ КУБА', deck: 'history', hint: 'Первая мечеть в истории ислама, основанная Пророком (мир ему) на окраине Медины.', taboo: ['первая', 'Медина', 'суббота'] },
+      { word: 'ПЕЩЕРА САУР', deck: 'history', hint: 'Пещера к югу от Мекки, где Пророк (мир ему) и Абу Бакр укрывались во время хиджры.', taboo: ['паутина', 'хиджра', 'Абу Бакр'] },
+      { word: 'ДЖИБРИЛЬ', deck: 'history', hint: 'Архангел откровения, передавший Священный Коран Пророку Мухаммаду (мир ему).', taboo: ['ангел', 'Коран', 'откровение'] },
+      { word: 'ИМАМ МАЛИК', deck: 'history', hint: 'Основатель маликитского мазхаба, автор сборника «аль-Муватта», имам Медины.', taboo: ['Медина', 'мазхаб', 'Муватта'] },
+      { word: 'ИМАМ АШ-ШАФИИ', deck: 'history', hint: 'Основатель шафиитского мазхаба и систематизатор науки усуль аль-фикх.', taboo: ['мазхаб', 'усуль', 'ученик'] },
+      { word: 'ИМАМ АХМАД ИБН ХАНБАЛЬ', deck: 'history', hint: 'Основатель ханбалитского мазхаба и автор огромного сборника хадисов «Муснад».', taboo: ['мазхаб', 'Багдад', 'Муснад'] },
+      { word: 'ИМАМ МУСЛИМ', deck: 'history', hint: 'Великий мухаддис из Нишапура, составитель второго по достоверности сборника «Сахих».', taboo: ['сахих', 'хадис', 'Бухари'] },
+      { word: 'ИМАМ АТ-ТИРМИЗИ', deck: 'history', hint: 'Учёный-хадисовед, автор сборника «Сунан» и книги о качествах Пророка «аш-Шамаиль».', taboo: ['хадис', 'сборник', 'сунан'] },
+      { word: 'ИМАМ АБУ ЮСУФ', deck: 'history', hint: 'Старший ученик Имама Абу Ханифы и верховный судья, записавший наследие школы.', taboo: ['Абу Ханифа', 'ученик', 'судья'] },
+      { word: 'ИМАМ МУХАММАД АШ-ШАЙБАНИ', deck: 'history', hint: 'Ученик Имама Абу Ханифы, систематизировавший книги ханафитского фикха.', taboo: ['Абу Ханифа', 'ученик', 'книги'] },
+      { word: 'ИМАМ АН-НАВАВИ', deck: 'history', hint: 'Выдающийся богослов, автор знаменитого сборника «Сорок хадисов» и «Садов праведных».', taboo: ['сорок', 'сады', 'хадисы'] },
+      { word: 'ИБН СИНА (АВИЦЕННА)', deck: 'history', hint: 'Великий мусульманский врач и философ эпохи Золотого века ислама.', taboo: ['медицина', 'врач', 'канон'] },
+      { word: 'АЛЬ-ХОРЕЗМИ', deck: 'history', hint: 'Мусульманский математик, от имени которого произошло слово «алгоритм».', taboo: ['алгебра', 'алгоритм', 'математика'] },
+      { word: 'ИБН БАТТУТА', deck: 'history', hint: 'Знаменитый путешественник XIV века, посетивший также Крым (Солхат и Кафу).', taboo: ['путешественник', 'мир', 'Крым'] },
+      { word: 'УМАР ИБН АБД АЛЬ-АЗИЗ', deck: 'history', hint: 'Праведный омейядский халиф, которого называли «пятым праведным халифом».', taboo: ['халиф', 'справедливость', 'Омейяды'] },
+      { word: 'САЛАХУДДИН АЛЬ-АЙЮБИ', deck: 'history', hint: 'Полководец и султан, освободивший Иерусалим и мечеть аль-Акса.', taboo: ['Иерусалим', 'султан', 'рыцарь'] },
+      { word: 'СУЛТАН МЕХМЕД ФАТИХ', deck: 'history', hint: 'Османский султан, завоевавший Константинополь в 1453 году.', taboo: ['Стамбул', 'завоеватель', 'корабли'] },
+      { word: 'ИДЖМА И КЪЫЯС', deck: 'history', hint: 'Единодушное мнение учёных и суждение по аналогии — источники исламского права.', taboo: ['фикх', 'учёные', 'аналогия'] },
+
+      // 3. КРЫМСКАЯ КУЛЬТУРА (99 слов)
+      { word: 'КЕБИР-ДЖАМИ', deck: 'crimea', hint: 'Старейшая мечеть Симферополя (1508 г.) и центр мусульманской жизни города.', taboo: ['Симферополь', 'мечеть', 'Курчатова'] },
+      { word: 'ЗЫНДЖЫРЛЫ-МЕДРЕСЕ', deck: 'crimea', hint: 'Историческое высшее учебное заведение в Бахчисарае с цепью над входом.', taboo: ['Бахчисарай', 'цепь', 'школа'] },
+      { word: 'ХАНСКИЙ ДВОРЕЦ', deck: 'crimea', hint: 'Резиденция крымских ханов в Бахчисарае (Хансарай).', taboo: ['Бахчисарай', 'фонтан', 'музей'] },
+      { word: 'ДЖУМА-ДЖАМИ', deck: 'crimea', hint: 'Главная пятничная соборная мечеть в Евпатории (Гезлёве), построенная Синаном.', taboo: ['Евпатория', 'купол', 'мечеть'] },
+      { word: 'МЕЧЕТЬ УЗБЕКА', deck: 'crimea', hint: 'Древнейшая сохранившаяся мечеть Крыма (XIV век) в Старом Крыму.', taboo: ['Старый Крым', 'старая', 'хан'] },
+      { word: 'ОРЬНЕК', deck: 'crimea', hint: 'Традиционный крымскотатарский орнамент со знаками-символами.', taboo: ['узор', 'вышивка', 'рисунок'] },
+      { word: 'ХОРАН', deck: 'crimea', hint: 'Традиционный крымскотатарский круговой танец единства.', taboo: ['танец', 'круг', 'руки'] },
+      { word: 'КЪАЙТАРМА', deck: 'crimea', hint: 'Самый известный народный танец крымских татар.', taboo: ['танец', 'музыка', 'возвращение'] },
+      { word: 'ЧЕБУРЕК (ЧИБЕРЕК)', deck: 'crimea', hint: 'Знаменитый жареный пирожок в форме полумесяца с сочной начинкой.', taboo: ['тесто', 'мясо', 'жарить'] },
+      { word: 'ЯНТЫКЪ', deck: 'crimea', hint: 'Традиционный пирожок с начинкой, запечённый на сухой сковороде без масла.', taboo: ['сковорода', 'масло', 'тесто'] },
+      { word: 'КЪУБЕТЕ', deck: 'crimea', hint: 'Слоёный мясной пирог крымскотатарской кухни с картофелем и бульоном.', taboo: ['пирог', 'мясо', 'тесто'] },
+      { word: 'САРМА', deck: 'crimea', hint: 'Небольшие голубцы в виноградных листьях.', taboo: ['листья', 'виноград', 'рис'] },
+      { word: 'ПАХЛАВА', deck: 'crimea', hint: 'Многослойная медовая сладость с орехами к празднику.', taboo: ['мёд', 'орехи', 'сладкое'] },
+      { word: 'КЪАВЕ', deck: 'crimea', hint: 'Традиционный густой кофе по-крымскотатарски, символ гостеприимства.', taboo: ['кофе', 'турка', 'чашка'] },
+      { word: 'КЪОРАНТА', deck: 'crimea', hint: 'Семья, род, домашний очаг на крымскотатарском языке.', taboo: ['семья', 'родственники', 'дом'] },
+      { word: 'МУСАФИР', deck: 'crimea', hint: 'Гость, которому в крымском доме всегда оказывают особый почёт.', taboo: ['гость', 'приём', 'дом'] },
+      { word: 'СЕЛЯМ АЛЕЙКУМ', deck: 'crimea', hint: 'Традиционное исламское и крымскотатарское приветствие мира.', taboo: ['привет', 'здравствуйте', 'мир'] },
+      { word: 'САГЪ ОЛУНЪЫЗ', deck: 'crimea', hint: 'Выражение благодарности («Спасибо», «Будьте здоровы»).', taboo: ['спасибо', 'благодарность', 'здоровье'] },
+      { word: 'ХОШ КЕЛЬДИНЪИЗ', deck: 'crimea', hint: 'Тёплое приветствие гостям («Добро пожаловать»).', taboo: ['добро', 'пожаловать', 'гость'] },
+      { word: 'ДЖЕМААТ', deck: 'crimea', hint: 'Мусульманская община, коллектив верующих.', taboo: ['община', 'люди', 'мечеть'] },
+      { word: 'ХЫДЫРЛЕЗ', deck: 'crimea', hint: 'Традиционный весенний праздник земледелия и обновления.', taboo: ['весна', 'праздник', 'май'] },
+      { word: 'ДЕРВИЗА', deck: 'crimea', hint: 'Осенний праздник урожая и благополучия.', taboo: ['осень', 'урожай', 'праздник'] },
+      { word: 'ИСМАИЛ ГАСПРИНСКИЙ', deck: 'crimea', hint: 'Великий крымскотатарский просветитель, издатель газеты «Терджиман».', taboo: ['просветитель', 'газета', 'Бахчисарай'] },
+      { word: 'АМЕТ-ХАН СУЛТАН', deck: 'crimea', hint: 'Легендарный лётчик-испытатель, дважды Герой Советского Союза.', taboo: ['лётчик', 'самолет', 'Алупка'] },
+      { word: 'НОМАН ЧЕЛЕБИДЖИХАН', deck: 'crimea', hint: 'Крымскотатарский общественный деятель, поэт и муфтий, автор гимна «Ант эткенмен».', taboo: ['поэт', 'гимн', 'муфтий'] },
+      { word: 'АЙ-ПЕТРИ', deck: 'crimea', hint: 'Знаменитая горная вершина на Южном берегу Крыма.', taboo: ['гора', 'Ялта', 'зубцы'] },
+      { word: 'ЧАТЫР-ДАГЪ', deck: 'crimea', hint: 'Горный массив в Крыму («Шатёр-гора»).', taboo: ['гора', 'пещера', 'шатёр'] },
+      { word: 'ЧУФУТ-КЪАЛЕ', deck: 'crimea', hint: 'Средневековый пещерный город близ Бахчисарая.', taboo: ['город', 'скалы', 'пещеры'] },
+      { word: 'КЕЗЛЕВ', deck: 'crimea', hint: 'Историческое крымскотатарское название города Евпатория.', taboo: ['Евпатория', 'море', 'город'] },
+      { word: 'АКЪМЕСДЖИТ', deck: 'crimea', hint: 'Историческое название Симферополя («Белая мечеть»).', taboo: ['Симферополь', 'столица', 'белый'] },
+      { word: 'ДЖУМА-ДЖАМИ (СОБОРНАЯ МЕЧЕТЬ КРЫМА)', deck: 'crimea', hint: 'Величественная главная мечеть Крыма в Симферополе (Акъмесджите).', taboo: ['Симферополь', 'большая', 'купол'] },
+      { word: 'МЕЧЕТЬ МУФТИ-ДЖАМИ', deck: 'crimea', hint: 'Историческая мечеть XVII века в Феодосии (Кефе) с османским куполом.', taboo: ['Феодосия', 'Кефе', 'мечеть'] },
+      { word: 'ТЕКИЕ ДЕРВИШЕЙ', deck: 'crimea', hint: 'Уникальный средневековый монастырь-обитель дервишей в Евпатории (Кезлеве).', taboo: ['Евпатория', 'суфии', 'купол'] },
+      { word: 'МЕЧЕТЬ БЕЙБАРСА', deck: 'crimea', hint: 'Руины древней мечети XIII века в Старом Крыму, построенной султаном мамлюков.', taboo: ['Старый Крым', 'Египет', 'султан'] },
+      { word: 'МЕЧЕТЬ КЪУРШУН-ДЖАМИ', deck: 'crimea', hint: '«Свинцовая мечеть» XIV века в Старом Крыму (Солхате).', taboo: ['Старый Крым', 'свинец', 'руины'] },
+      { word: 'ЕШИЛЬ-ДЖАМИ', deck: 'crimea', hint: 'Знаменитая «Зелёная мечеть» в Бахчисарае с зелёной черепицей.', taboo: ['Бахчисарай', 'зелёная', 'мечеть'] },
+      { word: 'ТАХТАЛЫ-ДЖАМИ', deck: 'crimea', hint: 'Старинная «Дощатая мечеть» в Бахчисарае, построенная в 1707 году.', taboo: ['Бахчисарай', 'дерево', 'доски'] },
+      { word: 'ЭСКИ-ЮРТ', deck: 'crimea', hint: 'Древнее поселение и священный некрополь с дюрбе близ Бахчисарая.', taboo: ['Бахчисарай', 'дюрбе', 'старый'] },
+      { word: 'ДЮРБЕ', deck: 'crimea', hint: 'Традиционный купольный мавзолей над захоронением в Крыму.', taboo: ['мавзолей', 'купол', 'могила'] },
+      { word: 'АЗИЗЛЕР', deck: 'crimea', hint: 'Почитаемые святыни и места захоронения праведников и учёных в Крыму.', taboo: ['святые', 'могилы', 'Салачик'] },
+      { word: 'МЕНГЛИ I ГЕРАЙ', deck: 'crimea', hint: 'Крымский хан, основавший Зынджырлы-медресе и перенёсший столицу в Салачик.', taboo: ['хан', 'Бахчисарай', 'медресе'] },
+      { word: 'ХАДЖИ I ГЕРАЙ', deck: 'crimea', hint: 'Основатель независимого Крымского ханства и династии Гераев.', taboo: ['хан', 'основатель', 'династия'] },
+      { word: 'ТАРАКЪ-ТАМГЪА', deck: 'crimea', hint: 'Родовой герб крымских ханов Гераев и национальный символ крымских татар.', taboo: ['герб', 'трезубец', 'флаг'] },
+      { word: 'КЪЫРЫМ (ФЛАГ КРЫМСКИХ ТАТАР)', deck: 'crimea', hint: 'Небесно-голубое полотнище с золотой таракъ-тамгъой в верхнем углу.', taboo: ['флаг', 'голубой', 'тамга'] },
+      { word: 'СОЛХАТ (ЭСКИ-КЪЫРЫМ)', deck: 'crimea', hint: 'Первая столица Крымского улуса и город Старый Крым.', taboo: ['Старый Крым', 'столица', 'первый'] },
+      { word: 'БАГЪЧАСАРАЙ', deck: 'crimea', hint: 'Историческая столица Крымского ханства («Дворец-сад»).', taboo: ['дворец', 'фонтан', 'столица'] },
+      { word: 'КЕФЕ', deck: 'crimea', hint: 'Историческое крымскотатарское и османское название города Феодосия.', taboo: ['Феодосия', 'порт', 'море'] },
+      { word: 'КЕРЫЧ', deck: 'crimea', hint: 'Историческое название города Керчь на востоке полуострова.', taboo: ['Керчь', 'пролив', 'восток'] },
+      { word: 'СУДАКЪ', deck: 'crimea', hint: 'Историческое крымскотатарское название города Судак.', taboo: ['Судак', 'крепость', 'море'] },
+      { word: 'КЪАРАСУВБАЗАР', deck: 'crimea', hint: 'Историческое название города Белогорск в центре Крыма.', taboo: ['Белогорск', 'река', 'рынок'] },
+      { word: 'АКЪЯР', deck: 'crimea', hint: 'Историческое название Севастополя («Белый обрыв»).', taboo: ['Севастополь', 'бухта', 'белый'] },
+      { word: 'ЭСКИ-КЕРМЕН', deck: 'crimea', hint: 'Средневековый пещерный город с высеченными в скалах залами в Бахчисарайском районе.', taboo: ['пещеры', 'город', 'скалы'] },
+      { word: 'МАНГУП-КЪАЛЕ', deck: 'crimea', hint: 'Столица средневекового княжества Феодоро на высокой столовой горе.', taboo: ['гора', 'крепость', 'плато'] },
+      { word: 'ДЕМЕРДЖИ', deck: 'crimea', hint: 'Живописный горный массив близ Алушты с Долиной Привидений.', taboo: ['Алушта', 'гора', 'кузнец'] },
+      { word: 'КЪАРА-ДАГЪ', deck: 'crimea', hint: 'Древний потухший вулкан у моря между Коктебелем и Курортным.', taboo: ['вулкан', 'Коктебель', 'гора'] },
+      { word: 'БЕШ-ТАШ', deck: 'crimea', hint: '«Пять камней» — живописный скальный хребет в Крыму.', taboo: ['пять', 'камни', 'скалы'] },
+      { word: 'АШИК УМЕР', deck: 'crimea', hint: 'Великий средневековый крымскотатарский поэт-ашик из Кезлева (Евпатории).', taboo: ['поэт', 'саз', 'Евпатория'] },
+      { word: 'БЕКИР ЧОБАН-ЗАДЕ', deck: 'crimea', hint: 'Выдающийся крымскотатарский поэт и учёный-тюрколог из Карасубазара.', taboo: ['поэт', 'учёный', 'язык'] },
+      { word: 'АЛИМЕ АБДЕНАНОВА', deck: 'crimea', hint: 'Герой-разведчица из Керчи, отдавшая жизнь в годы Великой Отечественной войны.', taboo: ['разведчица', 'Керчь', 'подвиг'] },
+      { word: 'ЭШРЕФ ШЕМЬИ-ЗАДЕ', deck: 'crimea', hint: 'Классик крымскотатарской поэзии XX века, автор поэмы «Аслыхан».', taboo: ['поэт', 'стихи', 'литература'] },
+      { word: 'ШЕФИКА ГАСПРИНСКАЯ', deck: 'crimea', hint: 'Дочь Исмаила Гаспринского, редактор первого женского журнала «Алем-и нисван».', taboo: ['Гаспринский', 'женщина', 'журнал'] },
+      { word: 'АСАН САБРИ АЙВАЗОВ', deck: 'crimea', hint: 'Крымскотатарский писатель, переводчик и общественный деятель.', taboo: ['писатель', 'Алупка', 'просветитель'] },
+      { word: 'КЪЫРЫМТАТАР ТИЛИ', deck: 'crimea', hint: 'Родной крымскотатарский язык, объединяющий три диалекта.', taboo: ['язык', 'речь', 'слова'] },
+      { word: 'АНТ ЭТКЕНМЕН', deck: 'crimea', hint: '«Я поклялся» — национальный гимн крымских татар, написанный Номаном Челебиджиханом.', taboo: ['гимн', 'клятва', 'песня'] },
+      { word: '«ТЕРДЖИМАН»', deck: 'crimea', hint: 'Знаменитая газета («Переводчик»), издававшаяся Исмаилом Гаспринским в Бахчисарае.', taboo: ['газета', 'Гаспринский', 'Бахчисарай'] },
+      { word: 'ШУРПА (ШОРБА)', deck: 'crimea', hint: 'Наваристый ароматный суп крымскотатарской кухни с мясом и овощами.', taboo: ['суп', 'бульон', 'мясо'] },
+      { word: 'ЛАГЪМАН', deck: 'crimea', hint: 'Блюдо из домашней тянутой лапши с густым мясным и овощным соусом.', taboo: ['лапша', 'мясо', 'подлива'] },
+      { word: 'ТАТАРАШ (КЪАШЫКЪ-АШ)', deck: 'crimea', hint: 'Крошечные крымскотатарские пельмени, которых в одну столовую ложку помещается целая горсть.', taboo: ['пельмени', 'ложка', 'мелкие'] },
+      { word: 'МАНТЫ', deck: 'crimea', hint: 'Крупные мешочки из теста с сочным рубленым мясом и луком, приготовленные на пару.', taboo: ['пар', 'мясо', 'тесто'] },
+      { word: 'ИМАМ-БАЯЛДЫ', deck: 'crimea', hint: 'Запечённые баклажаны с овощами и зеленью («Имам в обмороке»).', taboo: ['баклажан', 'овощи', 'имам'] },
+      { word: 'ДОЛМА', deck: 'crimea', hint: 'Фаршированные мясом и рисом овощи (перцы, кабачки или баклажаны).', taboo: ['перец', 'фарш', 'овощи'] },
+      { word: 'КЪАТЛАМА', deck: 'crimea', hint: 'Слоёная хрустящая лепёшка, жаренная на сковороде.', taboo: ['лепёшка', 'слои', 'тесто'] },
+      { word: 'САРБУРМА', deck: 'crimea', hint: 'Рулет из тонкого теста с мясной или тыквенной начинкой, запечённый в печи.', taboo: ['рулет', 'тыква', 'мясо'] },
+      { word: 'ШЕКЕР-КЪЫЙЫКЪ', deck: 'crimea', hint: 'Хрустящий хворост в сахарном сиропе с грецкими орехами к празднику.', taboo: ['хворост', 'сироп', 'сладкое'] },
+      { word: 'КЪУРАБИЕ', deck: 'crimea', hint: 'Традиционное рассыпчатое песочное печенье крымскотатарской кухни.', taboo: ['печенье', 'песок', 'чай'] },
+      { word: 'АЙРАН', deck: 'crimea', hint: 'Освежающий кисломолочный напиток из сюзьмы и холодной воды.', taboo: ['молоко', 'кефир', 'напиток'] },
+      { word: 'ДЖЕЗВЕ', deck: 'crimea', hint: 'Медная турка с длинной ручкой для приготовления крымскотатарского кофе.', taboo: ['турка', 'кофе', 'варить'] },
+      { word: 'ФИЛЬДЖАН', deck: 'crimea', hint: 'Маленькая фарфоровая кофейная чашечка без ручки (часто в металлическом подстаканнике).', taboo: ['чашка', 'кофе', 'маленькая'] },
+      { word: 'ФЕС', deck: 'crimea', hint: 'Традиционный женский или мужской головной убор в виде усечённого конуса.', taboo: ['шапка', 'голова', 'монеты'] },
+      { word: 'МАРАМА', deck: 'crimea', hint: 'Традиционное лёгкое женское покрывало с вышивкой по краям.', taboo: ['платок', 'вышивка', 'женщина'] },
+      { word: 'КЪУШАКЪ', deck: 'crimea', hint: 'Традиционный тканый или серебряный пояс национального костюма.', taboo: ['пояс', 'талия', 'серебро'] },
+      { word: 'МЫКЪЛАМА', deck: 'crimea', hint: 'Традиционная золотая или серебряная вышивка гладью на бархате.', taboo: ['вышивка', 'золото', 'нитки'] },
+      { word: 'КЪАЛАЙЛЫ САВУТ', deck: 'crimea', hint: 'Традиционная лужёная медная посуда крымских мастеров (кувшины, подносы).', taboo: ['медь', 'посуда', 'кувшин'] },
+      { word: 'АГЪЫР АВА ВЕ ХАЙТАРМА', deck: 'crimea', hint: 'Медленный величавый танец с переходом в быструю зажигательную хайтарму.', taboo: ['танец', 'медленный', 'быстрый'] },
+      { word: 'ТЫМ-ТЫМ', deck: 'crimea', hint: 'Народный танец с характерными прищёлкиваниями пальцев и дробным шагом.', taboo: ['танец', 'пальцы', 'ритм'] },
+      { word: 'ЧОБАН ОЮНЫ', deck: 'crimea', hint: 'Задорный пастуший танец с посохом.', taboo: ['танец', 'пастух', 'палка'] },
+      { word: 'ДАРЕ (ДОЙРА)', deck: 'crimea', hint: 'Традиционный ударный бубен с металлическими колечками, задающий ритм на свадьбах.', taboo: ['бубен', 'барабан', 'ритм'] },
+      { word: 'ЗУРНА', deck: 'crimea', hint: 'Звонкий духовой народный инструмент, звучащий на крымских праздниках.', taboo: ['дудка', 'музыка', 'свадьба'] },
+      { word: 'КЕМАНЕ', deck: 'crimea', hint: 'Традиционный струнно-смычковый инструмент крымских татар.', taboo: ['скрипка', 'струны', 'смычок'] },
+      { word: 'САЗ', deck: 'crimea', hint: 'Щипковый струнный инструмент народных поэтов-ашиков.', taboo: ['струны', 'ашик', 'музыка'] },
+      { word: 'ТОЙ', deck: 'crimea', hint: 'Большая традиционная крымскотатарская свадьба или народное торжество.', taboo: ['свадьба', 'праздник', 'гости'] },
+      { word: 'НИШАН', deck: 'crimea', hint: 'Обручение и обмен подарками между семьями жениха и невесты.', taboo: ['обручение', 'кольцо', 'помолвка'] },
+      { word: 'ХЫНА ГЕДЖЕСИ', deck: 'crimea', hint: '«Ночь хны» — тёплый девичник перед свадьбой с нанесением хны на ладони невесты.', taboo: ['хна', 'невеста', 'ночь'] },
+      { word: 'КЪАРТБАБА ВЕ КЪАРТАНА', deck: 'crimea', hint: 'Дедушка и бабушка — хранители семейных традиций и мудрости.', taboo: ['дедушка', 'бабушка', 'старики'] },
+      { word: 'АГЪА', deck: 'crimea', hint: 'Старший брат — уважительное обращение к старшему мужчине в семье и обществе.', taboo: ['брат', 'старший', 'мужчина'] },
+      { word: 'АБЛА', deck: 'crimea', hint: 'Старшая сестра — уважительное обращение к старшей девушке или женщине в семье и обществе.', taboo: ['сестра', 'старшая', 'девушка'] },
+      { word: 'КЪОМШУ', deck: 'crimea', hint: 'Сосед, права которого в крымской и исламской традиции приравнены к родственным.', taboo: ['сосед', 'дом', 'рядом'] },
+      { word: 'ВАТАН', deck: 'crimea', hint: 'Родина, родная земля Крыма, любовь к которой является частью веры.', taboo: ['Родина', 'Крым', 'земля'] },
+      { word: 'АТАЛАР СЁЗЛЕРИ', deck: 'crimea', hint: 'Крылатые крымскотатарские пословицы и народная мудрость.', taboo: ['пословицы', 'мудрость', 'слова'] },
+
+      // 4. МОЛОДЁЖЬ БИРЛИК (89 слов)
+      { word: 'БИРЛИК', deck: 'birlik', hint: 'Молодёжная организация мусульман Крыма; в переводе — «Единство».', taboo: ['единство', 'молодёжь', 'организация'] },
+      { word: 'ХАКЪ ЙОЛУ', deck: 'birlik', hint: 'Цикл просветительских встреч и лекций («Путь истины» / «Свет истины»).', taboo: ['путь', 'истина', 'лекция'] },
+      { word: 'УСТАЗ', deck: 'birlik', hint: 'Уважаемый учитель, наставник, преподаватель исламских наук.', taboo: ['учитель', 'наставник', 'лектор'] },
+      { word: 'МЕВЛИД', deck: 'birlik', hint: 'Собрание с чтением Корана, салаватов и рассказов о рождении Пророка (мир ему).', taboo: ['рождение', 'Пророк', 'нашид'] },
+      { word: 'ДЖУМА-НАМАЗ', deck: 'birlik', hint: 'Обязательная пятничная коллективная молитва в мечети с хутбой.', taboo: ['пятница', 'мечеть', 'проповедь'] },
+      { word: 'ХУТБЕ', deck: 'birlik', hint: 'Пятничная или праздничная проповедь имама с минбара.', taboo: ['проповедь', 'имам', 'пятница'] },
+      { word: 'МИНБЕР', deck: 'birlik', hint: 'Возвышение (кафедра) в мечети, с которого имам читает проповедь.', taboo: ['лестница', 'имам', 'проповедь'] },
+      { word: 'МИХРАБ', deck: 'birlik', hint: 'Ниша в стене мечети, указывающая направление на Каабу (къыблу).', taboo: ['стена', 'ниша', 'направление'] },
+      { word: 'МИНАРЕ', deck: 'birlik', hint: 'Башня мечети, с которой звучит азан.', taboo: ['башня', 'высокий', 'азан'] },
+      { word: 'ТАХИЕ', deck: 'birlik', hint: 'Традиционный мусульманский головной убор.', taboo: ['шапка', 'голова', 'носить'] },
+      { word: 'СУХБЕТ', deck: 'birlik', hint: 'Душевная беседа и общение в кругу единомышленников.', taboo: ['разговор', 'беседа', 'друзья'] },
+      { word: 'ЭДЕБ', deck: 'birlik', hint: 'Исламский этикет, воспитанность и благонравие.', taboo: ['этикет', 'вежливость', 'поведение'] },
+      { word: 'АХЛЯКЪ', deck: 'birlik', hint: 'Высокая нравственность, мораль и добрый характер.', taboo: ['характер', 'мораль', 'воспитание'] },
+      { word: 'БЕРЕКЕТ', deck: 'birlik', hint: 'Божественная благодать и приумножение блага во времени, делах или еде.', taboo: ['благодать', 'изобилие', 'добро'] },
+      { word: 'НИКЯХ', deck: 'birlik', hint: 'Исламский обряд бракосочетания.', taboo: ['свадьба', 'брак', 'семья'] },
+      { word: 'МЕХИР', deck: 'birlik', hint: 'Обязательный свадебный подарок жениха невесте.', taboo: ['подарок', 'свадьба', 'золото'] },
+      { word: 'ВАЛИМА', deck: 'birlik', hint: 'Свадебное угощение по случаю никаха.', taboo: ['пир', 'свадьба', 'еда'] },
+      { word: 'ЭМАНЕТ', deck: 'birlik', hint: 'Доверенное на хранение имущество, тайна или ответственность.', taboo: ['доверие', 'секрет', 'ответственность'] },
+      { word: 'ИХЛЯС', deck: 'birlik', hint: 'Чистота намерения, совершение дел только ради Аллаха, без показухи.', taboo: ['искренность', 'намерение', 'сердце'] },
+      { word: 'РИЯ', deck: 'birlik', hint: 'Показуха в поклонении и благих делах ради похвалы людей.', taboo: ['показуха', 'хвастовство', 'люди'] },
+      { word: 'ГЪЫЙБЕТ', deck: 'birlik', hint: 'Злословие, обсуждение человека за его спиной.', taboo: ['сплетни', 'спина', 'говорить'] },
+      { word: 'ХУСН АЗ-ЗАНН', deck: 'birlik', hint: 'Хорошее мнение о брате или сестре по вере, поиск оправдания.', taboo: ['думать', 'хорошо', 'оправдание'] },
+      { word: 'ВОЛОНТЁРСТВО', deck: 'birlik', hint: 'Безвозмездная помощь на мероприятиях, ифтарах и субботниках.', taboo: ['помощь', 'бесплатно', 'доброволец'] },
+      { word: 'СУББОТНИК', deck: 'birlik', hint: 'Совместная уборка территории мечети, кладбища или парка.', taboo: ['уборка', 'грабли', 'мусор'] },
+      { word: 'ИФТАР-БОКС', deck: 'birlik', hint: 'Набор еды для разговения, который раздают в Рамадан.', taboo: ['коробка', 'еда', 'Рамадан'] },
+      { word: 'ЧАЙХАНА / ЧАЕПИТИЕ', deck: 'birlik', hint: 'Тёплые посиделки с самоваром и сладостями после лекции в Кебир-Джами.', taboo: ['чай', 'сладости', 'пить'] },
+      { word: 'ВИКТОРИНА', deck: 'birlik', hint: 'Интеллектуальная командная игра на знание ислама и истории.', taboo: ['вопросы', 'игра', 'ответы'] },
+      { word: 'ПОХОД (ВЫЕЗД)', deck: 'birlik', hint: 'Совместный выезд молодёжи в крымские горы или лес с ночёвкой у костра.', taboo: ['горы', 'палатка', 'костёр'] },
+      { word: 'БИСМИЛЛЯХ', deck: 'birlik', hint: '«С именем Аллаха» — слова, с которых мусульманин начинает любое благое дело.', taboo: ['начало', 'имя', 'Аллах'] },
+      { word: 'МУФТИЯТ (ДУМК)', deck: 'birlik', hint: 'Духовное управление мусульман Крыма, при котором действует молодёжный центр «Бирлик».', taboo: ['муфтий', 'управление', 'Крым'] },
+      { word: 'ИЛИМ МЕРКЕЗИ', deck: 'birlik', hint: 'Учебный и просветительский центр «Бирлик» для молодёжи при мечети.', taboo: ['учёба', 'центр', 'знания'] },
+      { word: 'ДЕРС', deck: 'birlik', hint: 'Урок или занятие по основам ислама, арабскому или крымскотатарскому языку.', taboo: ['урок', 'учитель', 'учёба'] },
+      { word: 'МЕДРЕСЕ', deck: 'birlik', hint: 'Исламское учебное заведение, где готовят имамов и знатоков религии.', taboo: ['школа', 'учёба', 'шакирд'] },
+      { word: 'ИМАМ', deck: 'birlik', hint: 'Предстоятель на коллективном намазе и духовный наставник общины.', taboo: ['мечеть', 'молитва', 'проповедь'] },
+      { word: 'МУЭДЗИН', deck: 'birlik', hint: 'Человек, который читает эзан и икъамет, созывая верующих на молитву.', taboo: ['азан', 'голос', 'минарет'] },
+      { word: 'ХАТТАТЛЫКЪ', deck: 'birlik', hint: 'Искусство арабской каллиграфии, которому обучают на творческих мастер-классах.', taboo: ['каллиграфия', 'письмо', 'перо'] },
+      { word: 'ИЛЯХИ', deck: 'birlik', hint: 'Духовные песнопения, восхваляющие Всевышнего и Пророка (мир ему).', taboo: ['песня', 'нашид', 'голос'] },
+      { word: 'САФ', deck: 'birlik', hint: 'Ровный, сомкнутый ряд молящихся в мечети плечом к плечу.', taboo: ['ряд', 'намаз', 'ровно'] },
+      { word: 'САДАКЪА-БОКС', deck: 'birlik', hint: 'Ящик для добровольных пожертвований в мечети или на благотворительной акции.', taboo: ['деньги', 'ящик', 'помощь'] },
+      { word: 'ВАКУФ (ВАКЪФ)', deck: 'birlik', hint: 'Имущество или проект, переданный на вечную благотворительность и пользу общины.', taboo: ['благотворительность', 'фонд', 'мечеть'] },
+      { word: 'КЪАРДАШЛЫКЪ', deck: 'birlik', hint: 'Братство и единство молодёжи в духе ислама («Бирлик»).', taboo: ['братство', 'друзья', 'единство'] },
+      { word: 'АГЪА-КЪАРДАШ', deck: 'birlik', hint: 'Обращение братьев друг к другу в молодёжном коллективе.', taboo: ['брат', 'друг', 'парень'] },
+      { word: 'АБЛА-КЪАРДАШ', deck: 'birlik', hint: 'Сестринское общение и поддержка девушек в молодёжном центре.', taboo: ['сестра', 'девушка', 'подруга'] },
+      { word: 'ТАНЫШУВ', deck: 'birlik', hint: 'Вечер знакомств для новых участников молодёжного центра «Бирлик».', taboo: ['знакомство', 'новички', 'встреча'] },
+      { word: 'ЭЛЯЛ-ЗНАКОМСТВА', deck: 'birlik', hint: 'Проект и формат создания семьи по канонам ислама с участием родителей и наставников.', taboo: ['свадьба', 'семья', 'пара'] },
+      { word: 'ФУТЗАЛ (МИНИ-ФУТБОЛ)', deck: 'birlik', hint: 'Регулярные товарищеские матчи и турниры среди мусульманской молодёжи Крыма.', taboo: ['футбол', 'мяч', 'игра'] },
+      { word: 'ВОЛЕЙБОЛ', deck: 'birlik', hint: 'Любимая командная игра молодёжи на выездах и в спортивном зале.', taboo: ['мяч', 'сетка', 'команда'] },
+      { word: 'КУРЕШ', deck: 'birlik', hint: 'Традиционная крымскотатарская национальная борьба на поясах.', taboo: ['борьба', 'пояс', 'батыр'] },
+      { word: 'ОКЪ АТУВ (СТРЕЛЬБА ИЗ ЛУКА)', deck: 'birlik', hint: 'Сунна Пророка (мир ему) и популярный вид спорта на выездах «Бирлик».', taboo: ['лук', 'стрелы', 'мишень'] },
+      { word: 'АТ МИНМЕК (ВЕРХОВАЯ ЕЗДА)', deck: 'birlik', hint: 'Конные прогулки в горах Крыма и следование Сунне.', taboo: ['лошадь', 'конь', 'седло'] },
+      { word: 'ПЕЙНТБОЛ / ЛАЗЕРТАГ', deck: 'birlik', hint: 'Командная тактическая игра, на которую выезжают ребята из «Бирлик».', taboo: ['игра', 'команда', 'стрелять'] },
+      { word: 'НАСТОЛЬНЫЕ ИГРЫ', deck: 'birlik', hint: 'Вечерние интеллектуальные и командные игры (включая «Бирлик Alias») в тёплой компании.', taboo: ['карточки', 'стол', 'играть'] },
+      { word: 'САМОВАР', deck: 'birlik', hint: 'Неизменный спутник вечерних чаепитий и выездов на природу в Крыму.', taboo: ['чай', 'вода', 'кипяток'] },
+      { word: 'КЪАЗАН-КЕБАБ / ПЛОВ', deck: 'birlik', hint: 'Главное блюдо, которое парни готовят на костре в большом казане на выезде.', taboo: ['казан', 'рис', 'костёр'] },
+      { word: 'КЕБАБ (ШАШЛЫК)', deck: 'birlik', hint: 'Жареное на мангале халяльное мясо на дружеском пикнике.', taboo: ['мясо', 'мангал', 'шампур'] },
+      { word: 'ЧАДЫР (ПАЛАТКА)', deck: 'birlik', hint: 'Походный дом во время ночёвки в крымских горах.', taboo: ['поход', 'спать', 'горы'] },
+      { word: 'АТЕШ (КОСТЁР)', deck: 'birlik', hint: 'Вечерний огонь, вокруг которого собираются на сухбет под звёздным небом.', taboo: ['огонь', 'дрова', 'ночь'] },
+      { word: 'ТАНЪ НАМАЗЫ В ГОРАХ', deck: 'birlik', hint: 'Особый утренний намаз на рассвете на вершине Чатыр-Дага или Ай-Петри.', taboo: ['рассвет', 'горы', 'утро'] },
+      { word: 'ЗИЯРЕТ', deck: 'birlik', hint: 'Посещение больных, старших, наставников или святых мест ради довольства Аллаха.', taboo: ['визит', 'гости', 'навещать'] },
+      { word: 'МАСТЕР-КЛАСС', deck: 'birlik', hint: 'Практическое занятие по ремёслам, ораторскому искусству, финансам или кулинарии.', taboo: ['обучение', 'практика', 'руки'] },
+      { word: 'СПИКЕР', deck: 'birlik', hint: 'Приглашённый гость или лектор, выступающий перед молодёжью на встрече.', taboo: ['лектор', 'микрофон', 'речь'] },
+      { word: 'ДЕБАТЫ', deck: 'birlik', hint: 'Интеллектуальный турнир, где команды аргументированно защищают свою позицию.', taboo: ['спор', 'аргументы', 'команда'] },
+      { word: 'КВЕСТ', deck: 'birlik', hint: 'Командная игра-путешествие по историческим улочкам Акъмесджита или Бахчисарая.', taboo: ['задания', 'поиск', 'команда'] },
+      { word: 'ИСЛАМСКИЕ ФИНАНСЫ', deck: 'birlik', hint: 'Принципы честного бизнеса и инвестиций без ростовщичества (риба).', taboo: ['деньги', 'бизнес', 'банк'] },
+      { word: 'РИБА', deck: 'birlik', hint: 'Ростовщичество и ссудный процент, строго запрещённые в исламе.', taboo: ['процент', 'кредит', 'харам'] },
+      { word: 'ТИДЖАРЕТ', deck: 'birlik', hint: 'Честная торговля и предпринимательство по Сунне Пророка (мир ему).', taboo: ['торговля', 'бизнес', 'продажа'] },
+      { word: 'ИСТИШАРА', deck: 'birlik', hint: 'Взаимный совет с мудрыми и знающими людьми перед принятием важного решения.', taboo: ['совет', 'решение', 'спросить'] },
+      { word: 'ИСТИХАРА', deck: 'birlik', hint: 'Особая молитва в два ракяата с просьбой к Аллаху направить к наилучшему выбору.', taboo: ['выбор', 'намаз', 'решение'] },
+      { word: 'КИБИР', deck: 'birlik', hint: 'Высокомерие и гордыня — качество, от которого предостерегал Пророк (мир ему).', taboo: ['гордыня', 'хвастовство', 'нос'] },
+      { word: 'ХАСЕД', deck: 'birlik', hint: 'Чёрная зависть, желание, чтобы другой человек лишился своего блага.', taboo: ['зависть', 'чужое', 'глаз'] },
+      { word: 'ГЪЫБТА', deck: 'birlik', hint: '«Белая зависть» — стремление достичь таких же благих успехов в знаниях или щедрости, не желая зла другому.', taboo: ['пример', 'стремление', 'благо'] },
+      { word: 'САБР-ДЖЕМИЛЬ', deck: 'birlik', hint: '«Прекрасное терпение» без жалоб людям, с полным принятием воли Всевышнего.', taboo: ['терпение', 'без жалоб', 'Юсуф'] },
+      { word: 'ХИКМЕТ', deck: 'birlik', hint: 'Мудрость, умение сказать нужное слово в нужное время и в правильной форме.', taboo: ['мудрость', 'ум', 'такт'] },
+      { word: 'АФВ', deck: 'birlik', hint: 'Великодушное прощение обидчика, когда у тебя есть возможность ответить тем же.', taboo: ['прощение', 'обида', 'милость'] },
+      { word: 'СЫЛЯ-И РАХИМ', deck: 'birlik', hint: 'Поддержание крепких родственных связей и забота о близких.', taboo: ['родственники', 'семья', 'звонить'] },
+      { word: 'БИРРУЛЬ-ВАЛИДЕЙН', deck: 'birlik', hint: 'Почитание, послушание и доброе отношение к родителям (ана-баба).', taboo: ['родители', 'мама', 'папа'] },
+      { word: 'ДЖАЗАКАЛЛАХУ ХАЙРАН', deck: 'birlik', hint: 'Лучшая исламская благодарность: «Да воздаст тебе Аллах благом!».', taboo: ['спасибо', 'благо', 'ответ'] },
+      { word: 'БАРАКАЛЛАХУ ФИКУМ', deck: 'birlik', hint: 'Пожелание благодати: «Да благословит тебя Аллах!».', taboo: ['благодать', 'берекет', 'пожелание'] },
+      { word: 'МАШААЛЛАХ', deck: 'birlik', hint: '«Так пожелал Аллах» — слова восхищения чужим успехом или красотой для защиты от сглаза.', taboo: ['сглаз', 'красота', 'восхищение'] },
+      { word: 'АСТАГЪФИРУЛЛАХ', deck: 'birlik', hint: '«Прости меня, Аллах» — слова, которые произносят при ошибке или проступке.', taboo: ['прости', 'грех', 'ошибка'] },
+      { word: 'ФИ АМАНИЛЛАХ', deck: 'birlik', hint: '«Под защитой Аллаха» — тёплое напутствие путнику или прощающемуся другу.', taboo: ['дорога', 'прощание', 'защита'] },
+      { word: 'ЙОЛУНЪЫЗ АЧЫКЪ ОЛСУН', deck: 'birlik', hint: 'Крымскотатарское пожелание счастливого и лёгкого пути («Счастливой дороги!»).', taboo: ['дорога', 'путь', 'поездка'] },
+      { word: 'АШ ОЛСУН', deck: 'birlik', hint: 'Традиционное пожелание приятного аппетита за столом («На здоровье!»).', taboo: ['еда', 'аппетит', 'стол'] },
+      { word: 'ЭЛЛЕРИНЪИЗГЕ САГЪЛЫКЪ', deck: 'birlik', hint: 'Благодарность хозяйке или повару за вкусное угощение («Здоровья вашим рукам!»).', taboo: ['руки', 'спасибо', 'еда'] },
+      { word: 'БАЙРАМЫНЪЫЗ ХАЙЫРЛЫ ОЛСУН', deck: 'birlik', hint: 'Традиционное крымскотатарское поздравление с праздником!', taboo: ['праздник', 'поздравление', 'байрам'] },
+      { word: 'ОРАЗАНЪЫЗ КЪАБУЛЬ ОЛСУН', deck: 'birlik', hint: 'Тёплое пожелание постящемуся в месяц Рамадан («Да будет принят ваш пост!»).', taboo: ['пост', 'Рамадан', 'принят'] },
+      { word: 'АЛЛАХ РАЗЫ ОЛСУН', deck: 'birlik', hint: 'Искренняя благодарность: «Да будет доволен тобой Аллах!».', taboo: ['доволен', 'спасибо', 'Аллах'] },
+      { word: 'БИРЛИКТЕ КЪУВЕТ БАР', deck: 'birlik', hint: 'Девиз организации: «В единстве — сила!».', taboo: ['единство', 'сила', 'девиз'] }
+    ];
+
+    const SPECIAL_MODES = [
+      { id: 'normal', badge: '', mult: 1 },
+      { id: 'taboo', badge: '🚫 ТАБУ (НЕЛЬЗЯ СЛОВА НИЖЕ)', mult: 1 },
+      { id: 'mime', badge: '🤐 БЕЗ СЛОВ (ТОЛЬКО ЖЕСТЫ)', mult: 1 },
+      { id: 'oneword', badge: '☝️ ОДНИМ СЛОВОМ', mult: 1 },
+      { id: 'questions', badge: '❓ ТОЛЬКО ВОПРОСАМИ', mult: 1 },
+      { id: 'blitz', badge: '⚡️ БЛИЦ (+2 БАЛЛА)', mult: 2 }
+    ];
+
+    const CRIMEAN_TEAM_NAMES = [
+      'Акъмесджит', 'Багъчасарай', 'Кезлев', 'Кефе', 'Судакъ',
+      'Чатыр-Дагъ', 'Ай-Петри', 'Кебир-Джами', 'Бирлик', 'Достлукъ',
+      'Берекет', 'Сабыр', 'Ихляс', 'Нур', 'Къырым'
+    ];
+
+    /*************************************************************************
+     * 4. GAME STATE MANAGEMENT
+     *************************************************************************/
+    const state = {
+      selectedDecks: ['basic', 'history', 'crimea', 'birlik'],
+      teams: [
+        { name: 'Акъмесджит', score: 0 },
+        { name: 'Багъчасарай', score: 0 }
+      ],
+      settings: {
+        roundTime: 60,
+        targetScore: 25,
+        skipPenalty: false,
+        lastWordForAll: true,
+        extendedMode: false
+      },
+      match: {
+        roundNum: 1,
+        activeTeamIdx: 0,
+        wordPool: [],
+        usedWords: new Set(),
+        currentCard: null,
+        currentSpecial: SPECIAL_MODES[0],
+        hintVisible: false,
+        roundHistory: [], // { wordObj, status: 'guessed'|'skipped', mult: 1|2, isLastWord: bool }
+        timeLeft: 60,
+        timerId: null,
+        isPaused: false,
+        isLastWordPhase: false,
+        lastWordWinnerIdx: null
+      },
+      dictFilter: 'all'
+    };
+
+    /*************************************************************************
+     * 5. HOME SCREEN RENDERING & MODALS
+     *************************************************************************/
+    function renderHomeDecks() {
+      const container = document.getElementById('decks-container');
+      container.innerHTML = '';
+
+      DECKS.forEach(deck => {
+        const count = WORDS_DB.filter(w => w.deck === deck.id).length;
+        const isSelected = state.selectedDecks.includes(deck.id);
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.onclick = () => toggleDeck(deck.id);
+        card.className = `deck-card w-full px-5 py-3.5 flex items-center justify-between text-left ${isSelected ? 'selected' : ''}`;
+
+        card.innerHTML = `
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-9 h-9 flex items-center justify-center shrink-0">
+              ${deck.iconSvg}
+            </div>
+            <div class="min-w-0">
+              <div class="font-display font-extrabold text-[13.5px] tracking-[0.04em] text-oliveDark uppercase truncate">
+                ${deck.label}
+              </div>
+              <div class="text-[11px] font-semibold text-oliveMuted">
+                ${count} слов
+              </div>
+            </div>
+          </div>
+          <div class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition ${isSelected ? 'bg-olivePrimary text-creamBg' : 'border border-[#D5CCB6] bg-transparent'}">
+            ${isSelected ? `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>` : ''}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      document.getElementById('total-words-badge').textContent = WORDS_DB.length;
+      document.getElementById('dict-count-label').textContent = WORDS_DB.length;
+    }
+
+    function toggleDeck(deckId) {
+      sfx.tap();
+      triggerHaptic('light');
+      const idx = state.selectedDecks.indexOf(deckId);
+      if (idx > -1) {
+        if (state.selectedDecks.length === 1) {
+          showToast('Должна быть выбрана хотя бы 1 колода');
+          return;
+        }
+        state.selectedDecks.splice(idx, 1);
+      } else {
+        state.selectedDecks.push(deckId);
+      }
+      renderHomeDecks();
+    }
+
+    function updateHomeSummary() {
+      document.getElementById('home-teams-count').textContent = state.teams.length;
+      document.getElementById('home-rules-summary').textContent =
+        `${state.settings.roundTime} сек • ${state.settings.targetScore} оч.`;
+    }
+
+    function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(el => {
+        el.classList.remove('active-screen');
+        el.classList.add('hidden-screen');
+      });
+      const target = document.getElementById(screenId);
+      target.classList.remove('hidden-screen');
+      target.classList.add('active-screen');
+    }
+
+    function openModal(modalId) {
+      sfx.tap();
+      if (modalId === 'modal-teams') renderTeamsModal();
+      if (modalId === 'modal-rules') syncRulesModalUI();
+      if (modalId === 'modal-dictionary') renderDictionary();
+      document.getElementById(modalId).classList.remove('hidden');
+    }
+
+    function closeModal(modalId) {
+      sfx.tap();
+      document.getElementById(modalId).classList.add('hidden');
+      updateHomeSummary();
+    }
+
+    let toastTimer = null;
+    function showToast(text) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-msg').textContent = text;
+      box.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('opacity-0'), 2100);
+    }
+
+    /*************************************************************************
+     * 6. TEAMS & RULES MODALS LOGIC
+     *************************************************************************/
+    function renderTeamsModal() {
+      const list = document.getElementById('teams-inputs-list');
+      list.innerHTML = '';
+
+      state.teams.forEach((team, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-2';
+        row.innerHTML = `
+          <div class="w-8 h-11 rounded-2xl bg-olivePrimary text-creamBg font-display font-extrabold text-xs flex items-center justify-center shrink-0">
+            ${idx + 1}
+          </div>
+          <input type="text" value="${escapeHtml(team.name)}" maxlength="22"
+            oninput="updateTeamName(${idx}, this.value)"
+            class="flex-1 h-11 px-4 rounded-2xl bg-cardCream border border-[#DCD3BE] text-sm font-bold text-oliveDark focus:outline-none focus:border-olivePrimary" />
+          ${state.teams.length > 2 ? `
+            <button onclick="removeTeam(${idx})" class="w-10 h-11 rounded-2xl bg-cardCream border border-[#DCD3BE] text-oliveMuted hover:text-[#8C3B2B] font-bold">
+              ✕
+            </button>
+          ` : ''}
+        `;
+        list.appendChild(row);
+      });
+
+      const addBtn = document.getElementById('btn-add-team');
+      addBtn.disabled = state.teams.length >= 4;
+      addBtn.classList.toggle('opacity-40', state.teams.length >= 4);
+    }
+
+    function updateTeamName(idx, val) {
+      state.teams[idx].name = val.trim() || `Команда ${idx + 1}`;
+    }
+
+    function addTeam() {
+      if (state.teams.length >= 4) return;
+      sfx.tap();
+      const used = new Set(state.teams.map(t => t.name));
+      const nextName = CRIMEAN_TEAM_NAMES.find(n => !used.has(n)) || `Команда ${state.teams.length + 1}`;
+      state.teams.push({ name: nextName, score: 0 });
+      renderTeamsModal();
+    }
+
+    function removeTeam(idx) {
+      if (state.teams.length <= 2) return;
+      sfx.tap();
+      state.teams.splice(idx, 1);
+      renderTeamsModal();
+    }
+
+    function randomizeTeamNames() {
+      sfx.tap();
+      triggerHaptic('light');
+      const shuffled = [...CRIMEAN_TEAM_NAMES].sort(() => Math.random() - 0.5);
+      state.teams.forEach((t, i) => {
+        t.name = shuffled[i % shuffled.length];
+      });
+      renderTeamsModal();
+    }
+
+    function syncRulesModalUI() {
+      ['opt-timer', 'opt-score'].forEach(groupId => {
+        const key = groupId === 'opt-timer' ? 'roundTime' : 'targetScore';
+        document.querySelectorAll(`#${groupId} .opt-btn`).forEach(btn => {
+          const active = Number(btn.dataset.val) === state.settings[key];
+          btn.className = `opt-btn h-11 rounded-2xl border font-bold text-sm transition ${
+            active
+              ? 'bg-olivePrimary text-creamBg border-olivePrimary shadow-sm'
+              : 'bg-cardCream text-oliveDark border-[#DCD3BE]'
+          }`;
+        });
+      });
+
+      document.getElementById('chk-skip-penalty').checked = state.settings.skipPenalty;
+      document.getElementById('chk-last-word').checked = state.settings.lastWordForAll;
+      document.getElementById('chk-extended').checked = state.settings.extendedMode;
+    }
+
+    function setOption(key, val) {
+      sfx.tap();
+      state.settings[key] = val;
+      syncRulesModalUI();
+    }
+
+    function toggleBoolOption(key, checked) {
+      sfx.tap();
+      state.settings[key] = checked;
+    }
+
+    /*************************************************************************
+     * 7. DICTIONARY BROWSER
+     *************************************************************************/
+    function setDictFilter(filter) {
+      sfx.tap();
+      state.dictFilter = filter;
+      renderDictionary();
+    }
+
+    function renderDictionary() {
+      document.querySelectorAll('#dict-filter-tabs .dict-tab').forEach(btn => {
+        const active = btn.dataset.filter === state.dictFilter;
+        btn.className = `dict-tab px-3 py-1.5 rounded-full text-xs font-bold shrink-0 transition ${
+          active ? 'bg-olivePrimary text-creamBg' : 'bg-cardCream text-oliveDark border border-[#DCD3BE]'
+        }`;
+      });
+
+      const q = (document.getElementById('dict-search-input').value || '').trim().toLowerCase();
+      const filtered = WORDS_DB.filter(item => {
+        if (state.dictFilter !== 'all' && item.deck !== state.dictFilter) return false;
+        if (!q) return true;
+        return item.word.toLowerCase().includes(q) || item.hint.toLowerCase().includes(q);
+      });
+
+      const container = document.getElementById('dict-list-container');
+      container.innerHTML = '';
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-center text-xs text-oliveMuted py-10">Ничего не найдено</div>`;
+        return;
+      }
+
+      const deckLabels = {
+        basic: 'Базовый ислам',
+        history: 'История и Сира',
+        crimea: 'Крымская культура',
+        birlik: 'Молодёжь Бирлик'
+      };
+
+      filtered.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'p-3.5 rounded-2xl bg-cardCream border border-[#E2DAC7]';
+        el.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-display font-extrabold text-sm text-oliveDark">${escapeHtml(item.word)}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFEAD9] text-olivePrimary shrink-0">
+              ${deckLabels[item.deck]}
+            </span>
+          </div>
+          <p class="text-xs text-oliveMuted leading-snug">${escapeHtml(item.hint)}</p>
+        `;
+        container.appendChild(el);
+      });
+    }
+
+    /*************************************************************************
+     * 8. MATCH & ROUND GAMEPLAY ENGINE
+     *************************************************************************/
+    function startNewMatch() {
+      ensureAudio();
+      sfx.tap();
+      triggerHaptic('medium');
+
+      state.teams.forEach(t => (t.score = 0));
+      state.match.roundNum = 1;
+      state.match.activeTeamIdx = 0;
+      state.match.usedWords.clear();
+      rebuildWordPool();
+      prepareReadyScreen();
+    }
+
+    function rebuildWordPool() {
+      const selectedSet = new Set(state.selectedDecks);
+      let candidates = WORDS_DB.filter(w => selectedSet.has(w.deck) && !state.match.usedWords.has(w.word));
+      if (candidates.length === 0) {
+        state.match.usedWords.clear();
+        candidates = WORDS_DB.filter(w => selectedSet.has(w.deck));
+      }
+      state.match.wordPool = [...candidates].sort(() => Math.random() - 0.5);
+    }
+
+    function drawNextWord() {
+      if (state.match.wordPool.length === 0) {
+        rebuildWordPool();
+      }
+      const next = state.match.wordPool.pop();
+      state.match.usedWords.add(next.word);
+      state.match.currentCard = next;
+      state.match.hintVisible = false;
+
+      if (state.settings.extendedMode) {
+        // 55% normal, 45% special card
+        if (Math.random() < 0.45) {
+          const specials = SPECIAL_MODES.slice(1);
+          state.match.currentSpecial = specials[Math.floor(Math.random() * specials.length)];
+        } else {
+          state.match.currentSpecial = SPECIAL_MODES[0];
+        }
+      } else {
+        state.match.currentSpecial = SPECIAL_MODES[0];
+      }
+
+      renderActiveCard();
+    }
+
+    function renderActiveCard() {
+      const card = state.match.currentCard;
+      const spec = state.match.currentSpecial;
+      if (!card) return;
+
+      const deckNames = {
+        basic: 'БАЗОВЫЙ ИСЛАМ',
+        history: 'ИСТОРИЯ И СИРА',
+        crimea: 'КРЫМСКАЯ КУЛЬТУРА',
+        birlik: 'МОЛОДЁЖЬ БИРЛИК'
+      };
+
+      document.getElementById('card-deck-tag').textContent = deckNames[card.deck] || '';
+
+      const wordEl = document.getElementById('card-word-text');
+      wordEl.textContent = card.word;
+
+      // Dynamic font scaling so long compound words fit cleanly inside circle
+      const len = card.word.length;
+      if (len <= 9) {
+        wordEl.style.fontSize = '29px';
+      } else if (len <= 14) {
+        wordEl.style.fontSize = '23px';
+      } else if (len <= 20) {
+        wordEl.style.fontSize = '19px';
+      } else {
+        wordEl.style.fontSize = '16.5px';
+      }
+
+      // Special mode badge & Taboo words
+      const specBadge = document.getElementById('special-mode-badge');
+      const tabooBox = document.getElementById('card-taboo-box');
+      if (spec.id !== 'normal') {
+        specBadge.textContent = spec.badge;
+        specBadge.classList.remove('hidden');
+      } else {
+        specBadge.classList.add('hidden');
+      }
+
+      if (spec.id === 'taboo' && card.taboo && card.taboo.length) {
+        document.getElementById('card-taboo-words').textContent = card.taboo.join(', ');
+        tabooBox.classList.remove('hidden');
+      } else {
+        tabooBox.classList.add('hidden');
+      }
+
+      // Hint reset
+      const hintBtn = document.getElementById('btn-toggle-hint');
+      const hintText = document.getElementById('card-hint-text');
+      hintText.textContent = card.hint;
+      if (state.match.hintVisible) {
+        hintBtn.classList.add('hidden');
+        hintText.classList.remove('hidden');
+      } else {
+        hintBtn.classList.remove('hidden');
+        hintText.classList.add('hidden');
+      }
+    }
+
+    function toggleHint() {
+      sfx.tap();
+      triggerHaptic('light');
+      state.match.hintVisible = !state.match.hintVisible;
+      renderActiveCard();
+    }
+
+    function prepareReadyScreen() {
+      const activeTeam = state.teams[state.match.activeTeamIdx];
+      document.getElementById('ready-round-num').textContent = state.match.roundNum;
+      document.getElementById('ready-target-score').textContent = state.settings.targetScore;
+      document.getElementById('ready-active-team').textContent = activeTeam.name;
+      document.getElementById('ready-timer-sec').textContent = state.settings.roundTime;
+
+      const board = document.getElementById('ready-scoreboard');
+      board.innerHTML = '';
+      state.teams.forEach((t, idx) => {
+        const isCurrent = idx === state.match.activeTeamIdx;
+        const row = document.createElement('div');
+        row.className = `flex items-center justify-between px-4 py-2.5 rounded-2xl ${
+          isCurrent ? 'bg-[#EFEAD9] border border-olivePrimary/40' : 'bg-creamBg/70'
+        }`;
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full ${isCurrent ? 'bg-olivePrimary' : 'bg-oliveMuted/40'}"></span>
+            <span class="font-bold text-sm text-oliveDark">${escapeHtml(t.name)}</span>
+          </div>
+          <span class="font-display font-extrabold text-base text-olivePrimary">${t.score}</span>
+        `;
+        board.appendChild(row);
+      });
+
+      showScreen('screen-ready');
+    }
+
+    function beginRound() {
+      ensureAudio();
+      sfx.tap();
+      triggerHaptic('medium');
+
+      state.match.roundHistory = [];
+      state.match.timeLeft = state.settings.roundTime;
+      state.match.isPaused = false;
+      state.match.isLastWordPhase = false;
+      state.match.lastWordWinnerIdx = state.match.activeTeamIdx;
+
+      document.getElementById('pause-overlay').classList.add('hidden');
+      document.getElementById('play-last-word-banner').classList.add('hidden');
+      document.getElementById('play-team-badge').textContent = state.teams[state.match.activeTeamIdx].name;
+
+      updatePlayCounters();
+      updateTimerDisplay();
+      drawNextWord();
+      resetCardPosition(false);
+      showScreen('screen-play');
+
+      clearInterval(state.match.timerId);
+      state.match.timerId = setInterval(onTimerTick, 1000);
+    }
+
+    function onTimerTick() {
+      if (state.match.isPaused || state.match.isLastWordPhase) return;
+      state.match.timeLeft -= 1;
+      updateTimerDisplay();
+
+      if (state.match.timeLeft <= 5 && state.match.timeLeft > 0) {
+        sfx.tick();
+        triggerHaptic('light');
+      }
+
+      if (state.match.timeLeft <= 0) {
+        clearInterval(state.match.timerId);
+        sfx.timeUp();
+        triggerHaptic('warning');
+
+        if (state.settings.lastWordForAll) {
+          state.match.isLastWordPhase = true;
+          document.getElementById('play-last-word-banner').classList.remove('hidden');
+          showToast('Время вышло! Последнее слово для всех');
+        } else {
+          finishRound();
+        }
+      }
+    }
+
+    function updateTimerDisplay() {
+      const sec = Math.max(0, state.match.timeLeft);
+      const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+      const ss = String(sec % 60).padStart(2, '0');
+      document.getElementById('play-timer-display').textContent = `${mm}:${ss}`;
+    }
+
+    function updatePlayCounters() {
+      const guessed = state.match.roundHistory.filter(i => i.status === 'guessed').length;
+      const skipped = state.match.roundHistory.filter(i => i.status === 'skipped').length;
+      document.getElementById('play-guessed-count').textContent = guessed;
+      document.getElementById('play-skipped-count').textContent = skipped;
+    }
+
+    function togglePause() {
+      if (state.match.isLastWordPhase) return;
+      sfx.tap();
+      state.match.isPaused = !state.match.isPaused;
+      document.getElementById('pause-overlay').classList.toggle('hidden', !state.match.isPaused);
+    }
+
+    function handleSwipeAction(action) {
+      if (state.match.isPaused || !state.match.currentCard) return;
+
+      const isGuessed = action === 'guessed';
+      const arcEl = document.getElementById(isGuessed ? 'top-guessed-arc' : 'bottom-skipped-arc');
+      arcEl.classList.add(isGuessed ? 'pulse-hit' : 'pulse-skip');
+      setTimeout(() => arcEl.classList.remove('pulse-hit', 'pulse-skip'), 200);
+
+      if (isGuessed) {
+        sfx.guessed();
+        triggerHaptic('success');
+      } else {
+        sfx.skipped();
+        triggerHaptic('light');
+      }
+
+      state.match.roundHistory.push({
+        wordObj: state.match.currentCard,
+        status: action,
+        mult: state.match.currentSpecial.mult || 1,
+        isLastWord: state.match.isLastWordPhase
+      });
+
+      updatePlayCounters();
+
+      if (state.match.isLastWordPhase) {
+        setTimeout(() => finishRound(), 180);
+        return;
+      }
+
+      // Animate card exit & bring next card
+      const cardEl = document.getElementById('word-card');
+      cardEl.style.transition = 'transform 0.18s ease-out, opacity 0.18s ease-out';
+      cardEl.style.transform = `translateY(${isGuessed ? '-140px' : '140px'}) scale(0.92)`;
+      cardEl.style.opacity = '0';
+
+      setTimeout(() => {
+        drawNextWord();
+        resetCardPosition(false);
+      }, 175);
+    }
+
+    function finishRound() {
+      clearInterval(state.match.timerId);
+      state.match.isLastWordPhase = false;
+      renderReviewScreen();
+      showScreen('screen-review');
+    }
+
+    /*************************************************************************
+     * 9. VERTICAL TOUCH / MOUSE DRAG SWIPE GESTURE ENGINE
+     *************************************************************************/
+    (function initCardSwipeGestures() {
+      const cardEl = document.getElementById('word-card');
+      let startY = 0;
+      let currentY = 0;
+      let isDragging = false;
+      let moved = false;
+
+      function onStart(clientY) {
+        if (state.match.isPaused) return;
+        isDragging = true;
+        moved = false;
+        startY = clientY;
+        currentY = clientY;
+        cardEl.style.transition = 'none';
+      }
+
+      function onMove(clientY) {
+        if (!isDragging) return;
+        currentY = clientY;
+        const dy = currentY - startY;
+        if (Math.abs(dy) > 6) moved = true;
+        const clamped = Math.max(-170, Math.min(170, dy));
+        const scale = 1 - Math.min(Math.abs(clamped) / 900, 0.08);
+        cardEl.style.transform = `translateY(${clamped}px) scale(${scale})`;
+
+        if (clamped < -45) {
+          cardEl.style.borderColor = '#465236';
+        } else if (clamped > 45) {
+          cardEl.style.borderColor = '#DEC6A4';
+        } else {
+          cardEl.style.borderColor = '#E3DBC7';
+        }
+      }
+
+      function onEnd() {
+        if (!isDragging) return;
+        isDragging = false;
+        const dy = currentY - startY;
+        cardEl.style.borderColor = '#E3DBC7';
+
+        if (moved && dy < -62) {
+          handleSwipeAction('guessed');
+        } else if (moved && dy > 62) {
+          handleSwipeAction('skipped');
+        } else {
+          resetCardPosition(true);
+        }
+      }
+
+      // Touch Events
+      cardEl.addEventListener('touchstart', e => {
+        if (e.target.closest('button')) return;
+        onStart(e.touches[0].clientY);
+      }, { passive: true });
+
+      cardEl.addEventListener('touchmove', e => {
+        if (!isDragging) return;
+        e.preventDefault();
+        onMove(e.touches[0].clientY);
+      }, { passive: false });
+
+      cardEl.addEventListener('touchend', onEnd);
+      cardEl.addEventListener('touchcancel', onEnd);
+
+      // Mouse Drag Events (Desktop Testing)
+      cardEl.addEventListener('mousedown', e => {
+        if (e.target.closest('button')) return;
+        onStart(e.clientY);
+      });
+      window.addEventListener('mousemove', e => onMove(e.clientY));
+      window.addEventListener('mouseup', onEnd);
+
+      // Keyboard Arrows Support
+      window.addEventListener('keydown', e => {
+        const playActive = document.getElementById('screen-play').classList.contains('active-screen');
+        if (!playActive || state.match.isPaused) return;
+        if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          handleSwipeAction('guessed');
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          handleSwipeAction('skipped');
+        }
+      });
+    })();
+
+    function resetCardPosition(animate = true) {
+      const cardEl = document.getElementById('word-card');
+      cardEl.style.transition = animate ? 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease' : 'none';
+      cardEl.style.transform = 'translateY(0px) scale(1)';
+      cardEl.style.opacity = '1';
+      cardEl.style.borderColor = '#E3DBC7';
+    }
+
+    /*************************************************************************
+     * 10. ROUND REVIEW & VICTORY PODIUM
+     *************************************************************************/
+    function calculateRoundDelta() {
+      let delta = 0;
+      state.match.roundHistory.forEach(entry => {
+        if (entry.isLastWord) return; // handled separately if lastWordForAll
+        if (entry.status === 'guessed') {
+          delta += entry.mult;
+        } else if (entry.status === 'skipped' && state.settings.skipPenalty) {
+          delta -= 1;
+        }
+      });
+      return delta;
+    }
+
+    function renderReviewScreen() {
+      const activeTeam = state.teams[state.match.activeTeamIdx];
+      document.getElementById('review-team-name').textContent = activeTeam.name;
+
+      const delta = calculateRoundDelta();
+      const scoreEl = document.getElementById('review-net-score');
+      scoreEl.textContent = delta >= 0 ? `+${delta}` : `${delta}`;
+
+      const list = document.getElementById('review-words-list');
+      list.innerHTML = '';
+
+      if (state.match.roundHistory.length === 0) {
+        list.innerHTML = `<div class="text-center text-xs text-oliveMuted py-10">В этом раунде не было сыграно ни одного слова</div>`;
+      }
+
+      state.match.roundHistory.forEach((entry, idx) => {
+        const isGuessed = entry.status === 'guessed';
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.onclick = () => toggleReviewEntry(idx);
+        row.className = `w-full px-4 py-3 rounded-2xl border flex items-center justify-between text-left transition active:scale-[0.99] ${
+          isGuessed
+            ? 'bg-cardCream border-olivePrimary/45'
+            : 'bg-[#EFEAD9]/70 border-[#DCD3BE]'
+        }`;
+
+        const badgeText = isGuessed
+          ? `+${entry.mult}`
+          : (state.settings.skipPenalty && !entry.isLastWord ? '-1' : '0');
+
+        row.innerHTML = `
+          <div class="min-w-0 pr-3">
+            <div class="font-display font-extrabold text-sm text-oliveDark truncate">
+              ${escapeHtml(entry.wordObj.word)}
+              ${entry.isLastWord ? '<span class="ml-1.5 text-[10px] font-bold text-olivePrimary">(Последнее)</span>' : ''}
+            </div>
+            <div class="text-[11px] text-oliveMuted truncate">${escapeHtml(entry.wordObj.hint)}</div>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold shrink-0 ${
+            isGuessed ? 'bg-olivePrimary text-creamBg' : 'bg-sandAccent text-oliveDark'
+          }">
+            ${isGuessed ? 'Отгадано' : 'Пропуск'} (${badgeText})
+          </span>
+        `;
+        list.appendChild(row);
+      });
+
+      // Check if last word entry exists and is guessed
+      const lastEntry = state.match.roundHistory.find(e => e.isLastWord);
+      const pickerBox = document.getElementById('last-word-picker-box');
+      if (lastEntry && lastEntry.status === 'guessed') {
+        pickerBox.classList.remove('hidden');
+        const btns = document.getElementById('last-word-teams-buttons');
+        btns.innerHTML = '';
+        state.teams.forEach((t, tIdx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.onclick = () => {
+            sfx.tap();
+            state.match.lastWordWinnerIdx = tIdx;
+            renderReviewScreen();
+          };
+          const selected = state.match.lastWordWinnerIdx === tIdx;
+          b.className = `px-3.5 py-1.5 rounded-full text-xs font-bold transition ${
+            selected ? 'bg-olivePrimary text-creamBg' : 'bg-cardCream text-oliveDark border border-[#DCD3BE]'
+          }`;
+          b.textContent = t.name;
+          btns.appendChild(b);
+        });
+      } else {
+        pickerBox.classList.add('hidden');
+      }
+    }
+
+    function toggleReviewEntry(idx) {
+      sfx.tap();
+      const entry = state.match.roundHistory[idx];
+      entry.status = entry.status === 'guessed' ? 'skipped' : 'guessed';
+      renderReviewScreen();
+    }
+
+    function commitRoundAndContinue() {
+      sfx.tap();
+      const delta = calculateRoundDelta();
+      state.teams[state.match.activeTeamIdx].score = Math.max(0, state.teams[state.match.activeTeamIdx].score + delta);
+
+      const lastEntry = state.match.roundHistory.find(e => e.isLastWord);
+      if (lastEntry && lastEntry.status === 'guessed' && state.match.lastWordWinnerIdx !== null) {
+        state.teams[state.match.lastWordWinnerIdx].score += 1;
+      }
+
+      // Advance turn
+      const nextTeamIdx = (state.match.activeTeamIdx + 1) % state.teams.length;
+      const completedFullCircle = nextTeamIdx === 0;
+
+      if (completedFullCircle) {
+        // Check if any team reached targetScore at end of full round cycle
+        const sorted = [...state.teams].sort((a, b) => b.score - a.score);
+        if (sorted[0].score >= state.settings.targetScore && sorted[0].score > sorted[1].score) {
+          showVictoryScreen(sorted);
+          return;
+        }
+        state.match.roundNum += 1;
+      }
+
+      state.match.activeTeamIdx = nextTeamIdx;
+      prepareReadyScreen();
+    }
+
+    function showVictoryScreen(sortedTeams) {
+      sfx.win();
+      triggerHaptic('success');
+
+      document.getElementById('victory-winner-name').textContent = sortedTeams[0].name;
+      document.getElementById('victory-winner-score').textContent = sortedTeams[0].score;
+
+      const list = document.getElementById('victory-podium-list');
+      list.innerHTML = '';
+      sortedTeams.forEach((t, idx) => {
+        const row = document.createElement('div');
+        row.className = `flex items-center justify-between px-4 py-3 rounded-2xl ${
+          idx === 0 ? 'bg-olivePrimary text-creamBg' : 'bg-creamBg text-oliveDark'
+        }`;
+        row.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="font-display font-extrabold text-sm opacity-80">#${idx + 1}</span>
+            <span class="font-bold text-sm">${escapeHtml(t.name)}</span>
+          </div>
+          <span class="font-display font-extrabold text-lg">${t.score}</span>
+        `;
+        list.appendChild(row);
+      });
+
+      launchConfetti();
+      showScreen('screen-victory');
+    }
+
+    function launchConfetti() {
+      const colors = ['#465236', '#DEC6A4', '#7B8C63', '#C9A978', '#2A3220'];
+      for (let i = 0; i < 42; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDuration = `${2.2 + Math.random() * 1.8}s`;
+        piece.style.animationDelay = `${Math.random() * 0.4}s`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4200);
+      }
+    }
+
+    function confirmExitToMenu() {
+      clearInterval(state.match.timerId);
+      state.match.isPaused = false;
+      state.match.isLastWordPhase = false;
+      sfx.tap();
+      showScreen('screen-home');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /*************************************************************************
+     * 11. BOOTSTRAP ON LOAD
+     *************************************************************************/
+    window.addEventListener('DOMContentLoaded', () => {
+      initTelegram();
+      renderHomeDecks();
+      updateHomeSummary();
+    });
+  </script>
+</body>
+</html>
